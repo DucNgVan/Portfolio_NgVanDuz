@@ -1,0 +1,40 @@
+@import '@src/styles/functions';
+
+.root {
+  position: fixed;
+  z-index: 20;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  padding: var(--layout-columns-gap) var(--layout-margin) 0px
+    var(--layout-margin);
+  width: 100%;
+  pointer-events: none;
+  scale: 1;
+
+  .innerHeader {
+    height: 3.1vw;
+    @include mobile {
+      height: 6.5vw;
+    }
+
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    .brandLink {
+      pointer-events: all;
+      will-change: transform, opacity;
+    }
+
+    .rightContainer {
+      pointer-events: all;
+      margin-left: auto;
+      display: flex;
+      gap: var(--layout-columns-gap);
+      align-items: center;
+    }
+  }
+}

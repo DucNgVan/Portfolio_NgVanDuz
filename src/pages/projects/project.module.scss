@@ -1,0 +1,37 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  padding-top: 0px;
+  align-items: start;
+  background-color: var(--white) !important;
+  box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 2) var(--white);
+
+  .leftContainer {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-column: 1 / 7;
+    background-color: var(--white);
+    box-shadow: 0 0 0 var(--layout-columns-gap) var(--white);
+
+    @include mobile {
+      position: relative;
+      top: auto;
+      grid-column: 1 / 7;
+      height: auto;
+    }
+  }
+
+  .rightContainer {
+    grid-column: 7 / 17;
+    background-color: var(--white);
+    padding-top: calc(var(--layout-columns-gap) * 5);
+    padding-bottom: calc(var(--layout-columns-gap) * 2);
+
+    @include mobile {
+      grid-column: 1 / 7;
+      padding-top: var(--layout-columns-gap);
+    }
+  }
+}

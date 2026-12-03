@@ -1,0 +1,178 @@
+@import '@src/styles/functions';
+
+.root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100vh;
+  height: calc(100 * var(--svh, 1vh));
+  height: 100svh;
+  color: var(--black, #28282b);
+  background-color: var(--white, #f0f4f1);
+  transition: background-color 0.4s ease, color 0.4s ease;
+
+  .innerContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .callMeContainer {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      pointer-events: none;
+      font-family: 'NeueHaasDisplay', 'Neue Haas Grotesk', 'Helvetica Neue',
+        Helvetica, Arial, sans-serif;
+      font-size: clamp(28px, 5vw, 72px);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      color: var(--black, #1d1d1f);
+      white-space: nowrap;
+
+      span {
+        display: inline-block;
+      }
+    }
+
+    .helloContainer {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--layout-margin);
+
+      .helloSvg {
+        width: clamp(280px, 48vw, 720px);
+        height: auto;
+        display: block;
+        overflow: visible;
+        color: var(--black, #1d1d1f);
+
+        path {
+          stroke: currentColor;
+          stroke-width: 52;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          fill: none;
+        }
+      }
+    }
+
+    .transitionStage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      max-width: 92vw;
+    }
+
+    .storyboardFrame {
+      position: relative;
+      width: clamp(260px, 34vw, 480px);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+      .storyboardGif {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        filter: contrast(1.04);
+      }
+    }
+
+    .transitionCaption {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(40, 40, 43, 0.14);
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
+      font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+      letter-spacing: 0.02em;
+      color: var(--black, #28282b);
+
+      .terminalPrompt {
+        opacity: 0.62;
+        font-weight: 500;
+      }
+
+      .routePill {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .progressContainer {
+    bottom: 2svh;
+    right: 0;
+    position: absolute;
+    .progress {
+      text-align: center;
+      display: inline-block;
+      overflow: hidden;
+      color: var(--black, #020002);
+      > span {
+        position: relative;
+        top: 0px;
+      }
+    }
+  }
+}
+
+:global(html[data-theme='dark']) {
+  .root {
+    .innerContainer {
+      .storyboardFrame {
+        background-color: #f4f5f0;
+        padding: 0.85rem 1.1rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+        .storyboardGif {
+          mix-blend-mode: multiply;
+        }
+      }
+
+      .transitionCaption {
+        border-color: rgba(255, 255, 255, 0.14);
+        background-color: rgba(28, 29, 34, 0.85);
+        color: #f0f4f1;
+
+        .routePill {
+          color: #ff6a3d;
+        }
+      }
+    }
+  }
+}
+
+.other {
+  display: none;
+}

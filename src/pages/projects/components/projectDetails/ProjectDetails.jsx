@@ -1,0 +1,88 @@
+/* eslint-disable react/no-array-index-key */
+import { useState } from 'react';
+import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
+import Link from 'next/link';
+import clsx from 'clsx';
+import styles from '@src/pages/projects/components/projectDetails/styles/projectDetails.module.scss';
+
+function ProjectDetails({ project }) {
+  const [showSchema, setShowSchema] = useState(false);
+
+  return (
+    <div className={styles.root} style={{ '--proj-accent': project.fluidColor || '#ff6a3d' }}>
+      <div className={styles.topNav}>
+        <Link href="/projects" scroll={false} className={styles.backBtn}>
+          ← Projects
+        </Link>
+        {project.isLive && (
+          <span className={styles.liveBadge}>
+            <i /> LIVE
+          </span>
+        )}
+      </div>
+
+      <div className={styles.headerBlock}>
+        <h1 className={clsx('h3', styles.title)}>{project.shortTitle || project.title}</h1>
+        <p className={styles.roleLine}>
+          ({project.date}) · {project.role}
+        </p>
+      </div>
+
+      <p className={clsx('p-l', styles.summary)}>{project.desc[0]}</p>
+
+      {/* Ultra-Clean 3-Row Hairline Architecture Spec */}
+      <div className={styles.specList}>
+        <div className={styles.specItem}>
+          <span className={styles.specKey}>LANGUAGE</span>
+          <span className={styles.specVal}>{project.languages.join(' · ')}</span>
+        </div>
+
+        <div className={styles.specItem}>
+          <span className={styles.specKey}>TECH STACK</span>
+          <span className={styles.specVal}>{project.technologies.join(' · ')}</span>
+        </div>
+
+        <div className={styles.specItem}>
+          <span className={styles.specKey}>DATABASE</span>
+          <div className={styles.dbBlock}>
+            <span className={styles.dbTitle}>
+              <i />
+              {project.database.shortBadge}
+            </span>
+            <span className={styles.dbSub}>{project.database.modelType}</span>
+
+            <button type="button" className={styles.schemaToggle} onClick={() => setShowSchema((v) => !v)}>
+              {showSchema ? '− Hide Schema Notes' : '+ Schema & Engineering'}
+            </button>
+
+            {showSchema && (
+              <ul className={styles.schemaNotes}>
+                {project.database.schemaHighlights.map((s, idx) => (
+                  <li key={idx}>{s}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Metrics Strip */}
+      <div className={styles.metricsRow}>
+        {(project.metrics || []).map((m, idx) => (
+          <div key={idx} className={styles.metric}>
+            <strong>{m.value}</strong>
+            <span>{m.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Action Links */}
+      <div className={styles.ctaGroup}>
+        {project.isLive && project.liveLink && <ButtonLink target href={project.liveLink} label="VISIT LIVE SITE" />}
+        {project.repoLink && <ButtonLink target href={project.repoLink} label="GITHUB REPO" />}
+      </div>
+    </div>
+  );
+}
+
+export default ProjectDetails;

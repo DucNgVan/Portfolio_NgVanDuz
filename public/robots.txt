@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/*
+
+# Host
+Host: https://ngvanduc.id.vn
+
+# Sitemaps
+Sitemap: https://ngvanduc.id.vn/sitemap.xml

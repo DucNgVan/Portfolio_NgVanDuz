@@ -1,0 +1,28 @@
+@use 'sass:color';
+
+$colors: (
+  'white': #f0f4f1,
+  'black': #28282b,
+  'menuColor': #28282b,
+  'accentColor': #f9f9f9,
+  'fillColor': #f2ffbd,
+  'menuFontColor': #f0f4f1,
+);
+
+html {
+  @each $name, $color in $colors {
+    --#{$name}: #{$color};
+  }
+  color: var(--black);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html[data-theme='dark'] {
+  --white: #111216;
+  --black: #f0f4f1;
+  --menuColor: #28282b;
+  --accentColor: #1c1d22;
+  --fillColor: #ff6a3d;
+  --menuFontColor: #ffffff;
+}
+

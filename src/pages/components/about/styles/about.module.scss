@@ -1,0 +1,104 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  padding-top: calc(var(--layout-columns-gap) * 6);
+  background-color: var(--white);
+  background-image: radial-gradient(rgba(40, 40, 43, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+  box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.5) var(--white);
+  @include mobile {
+    padding-top: calc(var(--layout-columns-gap) * 4);
+  }
+  .nameContainer {
+    position: relative;
+    display: flex;
+
+    flex-direction: column;
+
+    > span {
+      color: var(--white);
+    }
+  }
+  .container {
+    margin-top: calc(var(--layout-columns-gap) * 2);
+
+    align-items: center;
+
+    .descWrapper {
+      position: relative;
+      font-style: italic;
+      padding-left: clamp(0.9rem, 1.4vw, 1.5rem);
+      border-left: 2px solid rgba(128, 128, 128, 0.25);
+
+      grid-column: 3 / 7;
+      @include mobile {
+        margin-top: calc(var(--layout-columns-gap) * 1);
+        grid-column: 2 / 6;
+      }
+    }
+
+    .descWrapperBottom {
+      grid-column: 9 / 15;
+      @include mobile {
+        grid-column: 1 / 7;
+        margin-top: calc(var(--layout-columns-gap) * 1);
+      }
+
+      .buttonContainer {
+        margin-top: var(--layout-columns-gap);
+        width: max-content;
+      }
+    }
+    .imageContainer {
+      height: 53vw;
+      width: calc(53vw * 2415 / 3912);
+      max-width: 100%;
+      aspect-ratio: 2415 / 3912;
+      position: relative;
+      grid-column: 9 / 17;
+      justify-self: center;
+      margin: 0 auto;
+      overflow: visible;
+
+      @include mobile {
+        height: clamp(320px, 95vw, 480px);
+        width: calc(clamp(320px, 95vw, 480px) * 2415 / 3912);
+        max-width: 100%;
+        aspect-ratio: 2415 / 3912;
+        grid-column: 1 / 7;
+        margin: 0 auto;
+      }
+
+      > img {
+        object-fit: cover;
+        width: 100% !important;
+        height: 100% !important;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.14);
+
+        @include mobile {
+          border-radius: calc(var(--layout-columns-gap) * 0.5);
+        }
+        border-radius: calc(var(--layout-columns-gap) * 1);
+      }
+
+      .portraitStamp {
+        position: absolute;
+        top: -28px;
+        left: -34px;
+        z-index: 3;
+
+        @include mobile {
+          top: -20px;
+          left: -18px;
+        }
+      }
+    }
+  }
+}
+
+:global(html[data-theme='dark']) {
+  .root {
+    background-image: radial-gradient(rgba(240, 244, 241, 0.075) 1px, transparent 1px);
+  }
+}

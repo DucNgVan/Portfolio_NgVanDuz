@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "evt_1796284821228_6znihv",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T08:00:20.927Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284820834_h4rp79",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T08:00:20.522Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284808351_gkjwv0",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T08:00:07.988Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284806834_b4plrw",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T08:00:06.475Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284806773_ex42z4",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T08:00:06.472Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284771029_bbuen2",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:59:30.751Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284763396_78ybsp",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:59:23.022Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284761860_1ipkd9",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-03T07:59:21.521Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284761859_zkdxay",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-03T07:59:21.515Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284753661_ns0bam",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:59:13.355Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284753155_2v6w82",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:59:12.820Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284746208_jggl8c",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T07:59:05.857Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284746149_fujahf",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T07:59:05.854Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284742953_pb0kiq",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:59:02.652Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284742607_zm4au1",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:59:02.255Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284733190_4ax4d6",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:58:52.862Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284733187_hlpuzt",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:58:52.857Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284713017_xusfq7",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:58:32.620Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284683112_u61auq",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:58:02.801Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284681928_u7fhs8",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:58:01.278Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284681864_tez3i9",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:58:01.271Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284586203_b7n5cv",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:56:25.809Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284572305_9hbjun",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T07:56:12.002Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284538658_pxx554",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:55:38.370Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284537216_bn61id",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:55:36.861Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284537156_xqxqne",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:55:36.859Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284527668_lr0zpb",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:55:27.321Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284513468_vfcm0s",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:55:13.170Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284513298_o9y7ej",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:55:13.002Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284472665_1hy2lz",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:54:31.990Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284302407_blt04v",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:42.056Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284302373_w408ef",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:42.057Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284281875_m8kzie",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:21.512Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284281842_jmvgcs",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:21.513Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284281474_i9wltd",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:20.785Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284281410_kbp59t",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:51:20.787Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284198736_3yssr7",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:49:58.423Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284198359_7k26d9",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:49:58.056Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284191855_hetmgh",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:49:51.509Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284191815_8j2894",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:49:51.505Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284154313_u37ox8",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:49:13.940Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284110271_xm7vce",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:48:29.970Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284109054_xyvw61",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:48:28.472Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284109053_pd1zlp",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:48:28.466Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284096768_ha55dh",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:48:16.422Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284072770_o9750v",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T07:47:52.471Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284060509_24nssz",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:47:40.191Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796284059695_ln9gsz",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:47:38.683Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283379232_cqxm3x",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:36:18.876Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283377772_w2uype",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:36:17.361Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283377697_vsjovf",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:36:17.358Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283366534_1mw6bq",
+    "event_type": "section_view",
+    "page": "/projects/project4",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:36:06.158Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283365012_6m3mle",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T07:36:04.639Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283364924_36zubx",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T07:36:04.637Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283336554_6bjehi",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:35:36.240Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283335122_6stcqx",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:35:34.731Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283335081_g5ywi0",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:35:34.729Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283323222_86rdnr",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:35:22.908Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283323005_bbcjdx",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:35:22.708Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283294502_eyve77",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:34:54.136Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283294432_zwhwpw",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T07:34:54.134Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283266801_j6st6i",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:34:26.507Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283265775_mfhqiw",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:34:24.996Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283265774_28vn1d",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T07:34:24.999Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283183540_2syczv",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T07:33:03.191Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283181269_ob1nws",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T07:33:00.941Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283173860_ltjyvh",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T07:32:53.458Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796283173812_2bo21o",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T07:32:51.954Z",
+    "session_id": "ses_1796283171953_4iz5wbq",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796263533094_5xel9r",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T02:05:32.328Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796263533039_jn52hh",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T02:05:32.330Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262784140_66w6jh",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T01:53:03.767Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262784100_nx3atg",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T01:53:03.755Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262753915_128az4",
+    "event_type": "section_view",
+    "page": "/projects/project4",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:52:33.585Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262750127_u810qp",
+    "event_type": "section_view",
+    "page": "/projects/project4",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:52:29.803Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262748658_nhox33",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T01:52:28.287Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262748621_3wqbog",
+    "event_type": "pageview",
+    "page": "/projects/project4",
+    "timestamp": "2026-12-03T01:52:28.286Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262744628_6edrim",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:52:24.252Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262722749_vqy6j0",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:52:02.404Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262715665_0cldeh",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T01:51:55.299Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262715633_ueb6z2",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-03T01:51:55.299Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262659332_1y6dmq",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:50:58.884Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262659253_ito0w5",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:50:58.884Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262658590_di4vn9",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:50:57.772Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262537137_8wp1vq",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:48:54.906Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262537061_5eu3sh",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:48:54.905Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262536983_la7rgt",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:48:54.728Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262524795_iaduvk",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:48:44.788Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262524794_lsc3pa",
+    "event_type": "pageview",
+    "page": "/projects/project3",
+    "timestamp": "2026-12-03T01:48:44.786Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262522999_dxv5v9",
+    "event_type": "section_view",
+    "page": "/projects/project2",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:48:42.986Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262452116_xezv4o",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T01:47:32.110Z",
+    "session_id": "ses_1796262436706_6nz9cw3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262448881_x97pd2",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:47:26.374Z",
+    "session_id": "ses_1796262436706_6nz9cw3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262447360_dn0wq1",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:47:24.853Z",
+    "session_id": "ses_1796262436706_6nz9cw3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262438643_qq08b2",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:47:18.223Z",
+    "session_id": "ses_1796262436706_6nz9cw3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262437436_elrr0a",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T01:47:16.707Z",
+    "session_id": "ses_1796262436706_6nz9cw3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262235225_5u1b7g",
+    "event_type": "section_view",
+    "page": "/projects/project2",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:43:54.086Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262233427_fv56qw",
+    "event_type": "pageview",
+    "page": "/projects/project2",
+    "timestamp": "2026-12-03T01:43:52.578Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262209629_oeqzh5",
+    "event_type": "section_view",
+    "page": "/projects/project2",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:43:29.302Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262208770_oqf1qc",
+    "event_type": "pageview",
+    "page": "/projects/project2",
+    "timestamp": "2026-12-03T01:43:27.804Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262208768_wr54me",
+    "event_type": "pageview",
+    "page": "/projects/project2",
+    "timestamp": "2026-12-03T01:43:27.798Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262198205_v6gwih",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:43:17.788Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262162901_yns4ji",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:42:42.520Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262161417_zmmhmc",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T01:42:41.004Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262161415_62mdwe",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T01:42:41.000Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262154738_1ff79d",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:42:34.188Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262154664_jvd22n",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:42:33.989Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262030130_zuhpfk",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:40:29.793Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262030120_h7f9y1",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:40:29.792Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262002504_xqobdt",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:40:02.171Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796262002262_0v51cu",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:40:01.921Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261996802_n1dw7o",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T01:39:56.457Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261996760_kv4c60",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T01:39:56.455Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261992304_ysn12v",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T01:39:51.856Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261978097_kxzm6c",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:39:37.773Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261976594_6et7ol",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:39:36.253Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261963069_j3lxzo",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:39:22.678Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261963026_tyxfm5",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:39:22.677Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261941049_53bxe9",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:39:00.654Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261940262_dt1yo3",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T01:38:59.140Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261940260_bks76v",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T01:38:59.136Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261891100_nkfn83",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T01:38:10.757Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261874102_m7votf",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:37:53.671Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261873294_0605jw",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:37:52.168Z",
+    "session_id": "ses_1796261872168_ub2ey4v",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261511417_78pns4",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:31:51.020Z",
+    "session_id": "ses_1796261509503_t38ohr3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796261511245_zviww6",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T01:31:49.503Z",
+    "session_id": "ses_1796261509503_t38ohr3",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259619407_51iy2n",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:00:18.969Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259619341_5q66ah",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:00:18.969Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259617862_mzmacy",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-03T01:00:17.455Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259617801_2v0647",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-03T01:00:17.450Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259605229_y4eh1k",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#footer",
+    "timestamp": "2026-12-03T01:00:04.888Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259604757_xejjyy",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-03T01:00:04.420Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259593285_ctis8x",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T00:59:52.921Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259593242_bci55q",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-03T00:59:52.919Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259571010_nj26pj",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#section",
+    "timestamp": "2026-12-03T00:59:30.535Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259569438_shujix",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T00:59:29.034Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259569361_rcdvf5",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-03T00:59:29.029Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259549993_l834wo",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-03T00:59:09.621Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259533632_k647uz",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#honors",
+    "timestamp": "2026-12-03T00:58:53.222Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259526696_01cegf",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-03T00:58:46.353Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796259526227_ta3wbb",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-03T00:58:44.847Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228010968_ar6vej",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#section",
+    "timestamp": "2026-12-02T16:13:30.611Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228010941_8hf40m",
+    "event_type": "section_view",
+    "page": "/projects/project1",
+    "section": "#footer",
+    "timestamp": "2026-12-02T16:13:30.611Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228009578_d98nsv",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-02T16:13:29.184Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228009549_i1htm8",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-02T16:13:29.184Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228009455_ulig5s",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-02T16:13:29.094Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796228009421_ftnsqd",
+    "event_type": "pageview",
+    "page": "/projects/project1",
+    "timestamp": "2026-12-02T16:13:29.090Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227991076_qil8zy",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#footer",
+    "timestamp": "2026-12-02T16:13:10.777Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227990293_fdyfs7",
+    "event_type": "section_view",
+    "page": "/certificates",
+    "section": "#section",
+    "timestamp": "2026-12-02T16:13:09.993Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227981352_xckgx4",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-02T16:13:01.021Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227981347_qsfp0w",
+    "event_type": "pageview",
+    "page": "/certificates",
+    "timestamp": "2026-12-02T16:13:01.027Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227968598_toq589",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#section",
+    "timestamp": "2026-12-02T16:12:48.227Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227968537_5vmpjv",
+    "event_type": "section_view",
+    "page": "/projects",
+    "section": "#footer",
+    "timestamp": "2026-12-02T16:12:48.227Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227967122_t6czh6",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-02T16:12:46.725Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227967038_vjzl0e",
+    "event_type": "pageview",
+    "page": "/projects",
+    "timestamp": "2026-12-02T16:12:46.720Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227953422_5ayl52",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#footer",
+    "timestamp": "2026-12-02T16:12:33.112Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227952923_m9yysy",
+    "event_type": "section_view",
+    "page": "/about",
+    "section": "#section",
+    "timestamp": "2026-12-02T16:12:32.611Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227940501_oyy07b",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-02T16:12:19.661Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227940408_m0op09",
+    "event_type": "pageview",
+    "page": "/about",
+    "timestamp": "2026-12-02T16:12:19.657Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227903499_z8azjk",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#footer",
+    "timestamp": "2026-12-02T16:11:43.094Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227856467_qfu5g2",
+    "event_type": "section_view",
+    "page": "/",
+    "section": "#section",
+    "timestamp": "2026-12-02T16:10:56.110Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227855015_edrv9b",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-02T16:10:54.596Z",
+    "session_id": "ses_1796227854595_exgb1x4",
+    "ip": "::1"
+  },
+  {
+    "id": "evt_1796227854352_aw2yok",
+    "event_type": "pageview",
+    "page": "/",
+    "timestamp": "2026-12-02T16:10:52.047Z",
+    "session_id": "ses_1796227852047_gjcnnqb",
+    "ip": "::1"
+  }
+]
