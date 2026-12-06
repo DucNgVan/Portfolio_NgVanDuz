@@ -76,3 +76,10 @@
     transform: scale(1.08) rotate(15deg);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .core .spark {
+    animation: none;
+  }
+}

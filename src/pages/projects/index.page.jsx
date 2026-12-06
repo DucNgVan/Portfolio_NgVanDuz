@@ -5,6 +5,7 @@ import AppearByWords from '@src/components/animationComponents/appearByWords/Ind
 import CustomHead from '@src/components/dom/CustomHead';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import projects from '@src/constants/projects';
@@ -31,12 +32,10 @@ const FILTERS = [
 
 function Page() {
   const isMobile = useIsMobile();
-  const [isLoading] = useStore(useShallow((state) => [state.isLoading]));
+  const [isLoading, lenis] = useStore(useShallow((state) => [state.isLoading, state.lenis]));
   const [activeFilter, setActiveFilter] = useState('all');
-  const [cursorActive, setCursorActive] = useState(false);
 
   const listRef = useRef(null);
-  const cursorRef = useRef(null);
 
   const visibleProjects = useMemo(() => {
     if (activeFilter === 'all') return projects;
@@ -97,27 +96,14 @@ function Page() {
     return () => ctx.kill();
   }, [isLoading, isMobile, visibleProjects]);
 
-  // Magnetic "OPEN" cursor lens
   useEffect(() => {
-    if (isMobile || !cursorRef.current) return undefined;
-
-    const xTo = gsap.quickTo(cursorRef.current, 'x', {
-      duration: 0.35,
-      ease: 'power3.out',
-    });
-    const yTo = gsap.quickTo(cursorRef.current, 'y', {
-      duration: 0.35,
-      ease: 'power3.out',
-    });
-
-    const onMove = (e) => {
-      xTo(e.clientX - 44);
-      yTo(e.clientY - 44);
-    };
-
-    window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [isMobile]);
+    if (isLoading) return undefined;
+    const timer = setTimeout(() => {
+      lenis?.resize();
+      ScrollTrigger.refresh();
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [activeFilter, isLoading, lenis]);
 
   return (
     <>
@@ -132,9 +118,9 @@ function Page() {
               </h1>
             </div>
 
-            <div className={styles.filterPills}>
+            <div className={styles.filterPills} role="group" aria-label="Filter projects by category">
               {FILTERS.map((f) => (
-                <button key={f.id} type="button" className={clsx(styles.pill, activeFilter === f.id && styles.pillActive)} onClick={() => setActiveFilter(f.id)}>
+                <button key={f.id} type="button" aria-pressed={activeFilter === f.id} className={clsx(styles.pill, activeFilter === f.id && styles.pillActive)} onClick={() => setActiveFilter(f.id)}>
                   {f.label}
                 </button>
               ))}
@@ -148,14 +134,7 @@ function Page() {
             return (
               <article key={project.id} data-proj-row className={clsx(styles.projectRow, isReversed && styles.rowReversed)} style={{ '--proj-accent': project.fluidColor || '#ff6a3d' }}>
                 {/* Cinematic Parallax Visual */}
-                <Link
-                  href={project.link}
-                  scroll={false}
-                  aria-label={`View ${project.title}`}
-                  className={styles.visualLink}
-                  onMouseEnter={() => setCursorActive(true)}
-                  onMouseLeave={() => setCursorActive(false)}
-                >
+                <Link href={project.link} scroll={false} aria-label={`View ${project.title}`} className={styles.visualLink}>
                   <div data-proj-frame className={styles.parallaxFrame}>
                     <div data-proj-img className={styles.parallaxInner}>
                       <Image src={project.img} alt={project.title} fill sizes="(max-width: 812px) 94vw, 56vw" />
@@ -226,13 +205,6 @@ function Page() {
             );
           })}
         </div>
-
-        {/* Magnetic Cursor Circle */}
-        {!isMobile && (
-          <div ref={cursorRef} className={clsx(styles.magneticCursor, cursorActive && styles.cursorVisible)}>
-            <span>VIEW</span>
-          </div>
-        )}
       </section>
     </>
   );

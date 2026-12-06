@@ -9,7 +9,7 @@ import { useStore } from '@src/store';
 function GoTop() {
   const buttonRef = useRef(null);
   const spanRef = useRef(null);
-  const relsRef = useRef({ relX: 0, relY: 0 });
+  const relsRef = useRef({ relX: 50, relY: 50 });
   const [lenis] = useStore(useShallow((state) => [state.lenis]));
 
   const scrollToTop = useCallback(() => {
@@ -27,50 +27,38 @@ function GoTop() {
   const handleMouseEnter = useCallback((e) => {
     const button = buttonRef.current;
     const span = spanRef.current;
-    const { clientY } = e;
+    if (!button || !span) return;
+
+    const { clientX, clientY } = e;
     const parentOffset = button.getBoundingClientRect();
     const isTop = clientY < parentOffset.top + parentOffset.height / 2;
-    const relX = ((e.pageX - parentOffset.left) / parentOffset.width) * 100;
+    const relX = parentOffset.width ? ((clientX - parentOffset.left) / parentOffset.width) * 100 : 50;
     const relY = isTop ? 0 : 100;
 
     relsRef.current = { relX, relY };
 
-    gsap.context(() => {
-      gsap.set(span, { top: `${relY}%`, left: `${relX}%` });
-
-      gsap.to(span, {
-        duration: 0.6,
-        ease: 'cubic-bezier(.4,0,.1,1)',
-      });
-    });
+    gsap.killTweensOf(span);
+    gsap.set(span, { top: `${relY}%`, left: `${relX}%` });
   }, []);
 
   const handleMouseLeave = useCallback(() => {
     const span = spanRef.current;
+    if (!span) return;
     const { relX, relY } = relsRef.current;
 
-    gsap.context(() => {
-      gsap.to(span, {
-        duration: 0.6,
-        top: `${relY}%`,
-        left: `${relX}%`,
-        ease: 'cubic-bezier(.4,0,.1,1)',
-      });
+    gsap.to(span, {
+      duration: 0.6,
+      top: `${relY}%`,
+      left: `${relX}%`,
+      ease: 'power3.out',
+      overwrite: 'auto',
     });
   }, []);
 
   return (
-    <button
-      type="button"
-      ref={buttonRef}
-      aria-label="Go top"
-      onClick={scrollToTop}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={styles.circleButton}
-    >
+    <button type="button" ref={buttonRef} aria-label="Scroll to top" onClick={scrollToTop} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className={styles.circleButton}>
       <Arrow className={styles.arrowClassic} />
-      <span className={styles.ball} ref={spanRef} />
+      <span className={styles.ball} ref={spanRef} aria-hidden="true" />
     </button>
   );
 }

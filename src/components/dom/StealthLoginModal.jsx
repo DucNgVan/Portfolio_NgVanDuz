@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/label-has-associated-control */
 import { useEffect, useRef, useState } from 'react';
 
 export default function StealthLoginModal({ isOpen, onClose }) {
@@ -49,7 +50,11 @@ export default function StealthLoginModal({ isOpen, onClose }) {
 
   return (
     <div
-      onClick={onClose}
+      role="presentation"
+      data-lenis-prevent
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -63,7 +68,9 @@ export default function StealthLoginModal({ isOpen, onClose }) {
       }}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="stealth-modal-title"
         style={{
           width: '100%',
           maxWidth: '420px',
@@ -73,8 +80,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
           padding: '2rem',
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)',
           color: '#f8fafc',
-          fontFamily:
-            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         }}
       >
         <div
@@ -96,6 +102,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
               }}
             />
             <span
+              id="stealth-modal-title"
               style={{
                 fontSize: '0.82rem',
                 fontWeight: 700,
@@ -109,6 +116,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
           </div>
           <button
             type="button"
+            aria-label="Close modal"
             onClick={onClose}
             style={{
               background: 'transparent',
@@ -119,7 +127,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
               padding: '0.2rem 0.5rem',
             }}
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 
@@ -142,6 +150,8 @@ export default function StealthLoginModal({ isOpen, onClose }) {
             id="master-key-input"
             ref={inputRef}
             type="password"
+            autoComplete="current-password"
+            aria-invalid={status === 'error'}
             value={key}
             onChange={(e) => {
               setKey(e.target.value);
@@ -165,6 +175,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
 
           {status === 'error' && (
             <p
+              role="alert"
               style={{
                 margin: '-0.4rem 0 1rem 0',
                 fontSize: '0.8rem',
@@ -172,7 +183,7 @@ export default function StealthLoginModal({ isOpen, onClose }) {
                 fontWeight: 500,
               }}
             >
-              ⚠ Access Denied. Key incorrect.
+              Access Denied. Key incorrect.
             </p>
           )}
 

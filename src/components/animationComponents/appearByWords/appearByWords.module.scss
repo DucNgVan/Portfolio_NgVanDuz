@@ -21,4 +21,13 @@
       transform: translateY(20%);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.visible > *,
+    &:not(.visible) > * {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 }

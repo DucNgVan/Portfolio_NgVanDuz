@@ -13,16 +13,12 @@ function Home() {
   const isMobile = useIsMobile();
   const rootRef = useRef();
   const infiniteTextRef = useRef();
-  const [setFluidColor] = useStore(
-    useShallow((state) => [state.setFluidColor]),
-  );
+  const [setFluidColor] = useStore(useShallow((state) => [state.setFluidColor]));
 
   useIsomorphicLayoutEffect(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
-      if (saved === 'dark') {
-        setFluidColor('#ff6a3d');
-      }
+      setFluidColor(saved === 'dark' ? '#ff6a3d' : '#d7d7d4');
     }
   }, [setFluidColor]);
 
@@ -66,9 +62,8 @@ function Home() {
         </div>
         {!isMobile && (
           <h6 className={clsx('h6', styles.rightContainer)}>
-            Software Engineering Student at University of Greenwich (Vietnam) ·
-            Top 3 GPA (2024). Passionate about web development, APIs, and
-            interactive 3D experiences — ready for an internship opportunity.
+            Software Engineering Student at University of Greenwich (Vietnam) · Top 3 GPA (2024). Passionate about web development, APIs, and interactive 3D experiences — ready for an internship
+            opportunity.
           </h6>
         )}
       </div>
@@ -80,9 +75,8 @@ function Home() {
       {isMobile && (
         <div className={styles.rightContainerMobile}>
           <h6 className="h6">
-            Software Engineering Student at University of Greenwich (Vietnam) ·
-            Top 3 GPA (2024). Passionate about web development, APIs, and
-            interactive 3D experiences — ready for an internship opportunity.
+            Software Engineering Student at University of Greenwich (Vietnam) · Top 3 GPA (2024). Passionate about web development, APIs, and interactive 3D experiences — ready for an internship
+            opportunity.
           </h6>
         </div>
       )}

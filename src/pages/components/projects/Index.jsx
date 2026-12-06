@@ -24,6 +24,9 @@ function Projects() {
 
   useIsomorphicLayoutEffect(() => {
     if (isLoading || isMobile) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       const cards = cardRefs.current.filter(Boolean);
@@ -31,10 +34,8 @@ function Projects() {
         const nextCard = cards[index + 1];
         if (!nextCard) return;
 
-        gsap.to(card, {
-          scale: 0.93 - index * 0.01,
-          opacity: 0.55,
-          ease: 'none',
+        const scrim = card.querySelector('[data-card-scrim]');
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: nextCard,
             start: 'top 88%',
@@ -44,6 +45,21 @@ function Projects() {
             invalidateOnRefresh: true,
           },
         });
+
+        tl.fromTo(
+          card,
+          { scale: 1, filter: 'blur(0px) brightness(1)' },
+          {
+            scale: 0.93 - index * 0.01,
+            filter: 'blur(4px) brightness(0.68)',
+            ease: 'none',
+          },
+          0,
+        );
+
+        if (scrim) {
+          tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, ease: 'none' }, 0);
+        }
       });
     }, deckRef);
 
@@ -73,7 +89,10 @@ function Projects() {
             }}
           >
             <Link href={project.link} scroll={false} aria-label={`Explore ${project.title}`} className={styles.deckCard}>
-              <span className={styles.ghostIndex} aria-hidden="true">0{index + 1}</span>
+              <span data-card-scrim className={styles.dimScrim} aria-hidden="true" />
+              <span className={styles.ghostIndex} aria-hidden="true">
+                0{index + 1}
+              </span>
               <div className={styles.cardLeft}>
                 <div className={styles.metaTop}>
                   <span className={styles.idxNum}>0{index + 1}</span>

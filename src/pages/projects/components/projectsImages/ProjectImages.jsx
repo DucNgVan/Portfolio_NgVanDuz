@@ -1,8 +1,5 @@
 /* eslint-disable react/no-array-index-key */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import styles from '@src/pages/projects/components/projectsImages/styles/projectImages.module.scss';
@@ -13,12 +10,24 @@ import { useStore } from '@src/store';
 
 function ProjectImages({ project }) {
   const isMobile = useIsMobile();
-  const [isLoading] = useStore(useShallow((state) => [state.isLoading]));
+  const [isLoading, lenis] = useStore(useShallow((state) => [state.isLoading, state.lenis]));
   const [zoomedImg, setZoomedImg] = useState(null);
   const rootRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const lastTriggerRef = useRef(null);
+
+  const closeZoom = useCallback(() => {
+    setZoomedImg(null);
+    setTimeout(() => {
+      lastTriggerRef.current?.focus();
+    }, 30);
+  }, []);
 
   useIsomorphicLayoutEffect(() => {
     if (isLoading || isMobile || !rootRef.current) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('[data-gallery-card]', rootRef.current);
@@ -67,18 +76,44 @@ function ProjectImages({ project }) {
   }, [isLoading, isMobile, project.id]);
 
   useEffect(() => {
+    if (!zoomedImg) return undefined;
+    lenis?.stop();
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 40);
     const handleKey = (e) => {
-      if (e.key === 'Escape') setZoomedImg(null);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeZoom();
+      }
     };
-    if (zoomedImg) window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [zoomedImg]);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKey);
+      lenis?.start();
+    };
+  }, [zoomedImg, lenis, closeZoom]);
 
   return (
     <div ref={rootRef} className={styles.galleryRoot}>
       {project.images.map((item, index) => (
-        <figure key={`${project.id}-img-${index}`} data-gallery-card className={styles.shotCard} onClick={() => setZoomedImg(item)}>
-          <div className={styles.shotViewport}>
+        <figure key={`${project.id}-img-${index}`} data-gallery-card className={styles.shotCard}>
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={`View fullscreen: ${item.caption || `${project.title} ${index + 1}`}`}
+            className={styles.shotViewport}
+            onClick={(e) => {
+              lastTriggerRef.current = e.currentTarget;
+              setZoomedImg(item);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                lastTriggerRef.current = e.currentTarget;
+                setZoomedImg(item);
+              }
+            }}
+          >
             <div data-gallery-inner className={styles.shotInner}>
               <Image sizes="(max-width: 812px) 95vw, 60vw" src={item.src} fill alt={item.caption || `${project.title} ${index + 1}`} />
             </div>
@@ -94,10 +129,17 @@ function ProjectImages({ project }) {
       ))}
 
       {zoomedImg && (
-        <div className={styles.lightboxBackdrop} onClick={() => setZoomedImg(null)}>
-          <div className={styles.lightboxModal} onClick={(e) => e.stopPropagation()}>
-            <button type="button" className={styles.closeBtn} onClick={() => setZoomedImg(null)} aria-label="Close fullscreen preview">
-              ✕
+        <div
+          data-lenis-prevent
+          role="presentation"
+          className={styles.lightboxBackdrop}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeZoom();
+          }}
+        >
+          <div role="dialog" aria-modal="true" aria-label={zoomedImg.caption || project.title} className={styles.lightboxModal}>
+            <button ref={closeBtnRef} type="button" className={styles.closeBtn} onClick={closeZoom} aria-label="Close fullscreen preview">
+              <span aria-hidden="true">✕</span>
             </button>
             <div className={styles.lightboxImg}>
               <Image src={zoomedImg.src} alt={zoomedImg.caption || project.title} fill sizes="100vw" />

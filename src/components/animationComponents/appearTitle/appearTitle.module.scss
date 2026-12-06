@@ -44,3 +44,14 @@
     display: block;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .visibleFooter > *,
+  .notVisibleFooter > *,
+  .visible > div > *,
+  .notVisible > div > * {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

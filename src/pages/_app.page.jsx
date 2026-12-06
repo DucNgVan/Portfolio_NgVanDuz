@@ -11,8 +11,6 @@ import { Analytics } from '@vercel/analytics/react';
 import ContactModal from '@src/components/dom/contactModal/ContactModal';
 import Background from '@src/components/canvas/background/Index';
 import { Canvas, useThree } from '@react-three/fiber';
-import { EffectComposer } from '@react-three/postprocessing';
-import Fluid from '@src/components/canvas/fluid/Fluid';
 import Layout from '@src/components/dom/Layout';
 import Lenis from 'lenis';
 import Loader from '@src/components/dom/Loader';
@@ -54,21 +52,11 @@ function CanvasColorSpace({ isAbout }) {
   return null;
 }
 
-function FluidComposer({ fluidColor, mainRef }) {
-  const size = useThree((state) => state.size);
-  if (!size.width || !size.height) return null;
-  return (
-    <EffectComposer>
-      <Fluid fluidColor={fluidColor} mainRef={mainRef} />
-    </EffectComposer>
-  );
-}
-
 function MyApp({ Component, pageProps, router }) {
   useTracker();
 
-  const [lenis, setLenis, fluidColor, isAbout, isLoading, isMenuOpen] = useStore(
-    useShallow((state) => [state.lenis, state.setLenis, state.fluidColor, state.isAbout, state.isLoading, state.isMenuOpen]),
+  const [lenis, setLenis, isAbout, isLoading, isMenuOpen, isContactOpen] = useStore(
+    useShallow((state) => [state.lenis, state.setLenis, state.isAbout, state.isLoading, state.isMenuOpen, state.isContactOpen]),
   );
 
   const mainRef = useRef();
@@ -116,6 +104,11 @@ function MyApp({ Component, pageProps, router }) {
   useEffect(() => {
     if (!lenis || isAdminRoute) return undefined;
 
+    if (isContactOpen) {
+      lenis.stop();
+      return undefined;
+    }
+
     if (!isLoading && !isMenuOpen) {
       lenis.start();
       lenis.resize();
@@ -137,7 +130,7 @@ function MyApp({ Component, pageProps, router }) {
     }
 
     return undefined;
-  }, [lenis, isAdminRoute, isLoading, isMenuOpen, router?.asPath]);
+  }, [lenis, isAdminRoute, isLoading, isMenuOpen, isContactOpen, router?.asPath]);
 
   useFrame((time) => {
     if (lenis) {
@@ -187,26 +180,20 @@ function MyApp({ Component, pageProps, router }) {
 
   return (
     <div className={styles.root}>
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          mainRef.current?.focus();
+        }}
+      >
+        Skip to main content
+      </a>
       {domElements}
       <div ref={layoutRef} id="layout" className={styles.layout}>
         {canvasElements}
-        <Canvas
-          id="fluidCanvas"
-          flat
-          gl={{
-            antialias: false,
-            stencil: false,
-            depth: false,
-          }}
-          style={{ mixBlendMode: 'difference', background: 'black' }}
-          linear
-          className={styles.canvasContainer}
-          eventSource={mainRef.current}
-          dpr={[0.5, 1]}
-        >
-          <FluidComposer fluidColor={fluidColor} mainRef={mainRef} />
-        </Canvas>
-        <main ref={mainRef} className={styles.main}>
+        <main id="main-content" tabIndex={-1} ref={mainRef} className={styles.main}>
           <div ref={mainContainerRef} id="mainContainer" className={styles.mainContainer}>
             <Layout layoutRef={layoutRef} mainRef={mainRef} router={router}>
               <Component {...pageProps} />

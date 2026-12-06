@@ -9,23 +9,19 @@ import projectsLinks from '@src/components/dom/navbar/constants/projectsLinks';
 import styles from '@src/components/dom/navbar/styles/menuLinks.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
 import { useRouter } from 'next/router';
+import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 
 function MenuLinks() {
   const timeline = useRef(null);
+  const closeBtnRef = useRef(null);
   const isMobile = useIsMobile();
-  const [isMenuOpen, setIsMenuOpen, lenis, setIsContactOpen] = useStore((state) => [
-    state.isMenuOpen,
-    state.setIsMenuOpen,
-    state.lenis,
-    state.setIsContactOpen,
-  ]);
+  const [isMenuOpen, setIsMenuOpen, lenis, setIsContactOpen] = useStore(useShallow((state) => [state.isMenuOpen, state.setIsMenuOpen, state.lenis, state.setIsContactOpen]));
   const menuRef = useRef();
   const menuLinksItemsRef = useRef([]);
   const router = useRouter();
 
   const setupMenuAnimation = (gsapTimeline, refs) => {
-    const fluidCanvas = document?.getElementById('fluidCanvas');
     const layout = document?.getElementById('layout');
     const scrollbar = document?.getElementById('scrollbar');
     const header = document?.querySelector('header');
@@ -40,21 +36,10 @@ function MenuLinks() {
     }
 
     if (refs.menuRef.current) {
-      gsapTimeline.to(
-        refs.menuRef.current,
-        { autoAlpha: 1, stagger: 0.01, pointerEvents: 'auto' },
-        0,
-      );
-    }
-    if (fluidCanvas) {
-      gsapTimeline.to(fluidCanvas, { duration: 0, opacity: 0 }, 0);
+      gsapTimeline.to(refs.menuRef.current, { autoAlpha: 1, stagger: 0.01, pointerEvents: 'auto' }, 0);
     }
     if (validItems.length > 0) {
-      gsapTimeline.to(
-        validItems,
-        { x: 0, stagger: 0.016, pointerEvents: 'auto' },
-        0,
-      );
+      gsapTimeline.to(validItems, { x: 0, stagger: 0.016, pointerEvents: 'auto' }, 0);
     }
     if (mainEl) {
       gsapTimeline.to(
@@ -109,13 +94,31 @@ function MenuLinks() {
 
   useEffect(() => {
     const tl = timeline.current;
-    if (!tl) return;
+    if (!tl) return undefined;
     if (isMenuOpen) {
       tl.play();
-    } else {
-      tl.reverse();
+      const focusTimer = setTimeout(() => {
+        closeBtnRef.current?.focus();
+      }, 120);
+      return () => clearTimeout(focusTimer);
     }
+    tl.reverse();
+    return undefined;
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setIsMenuOpen(false);
+        lenis?.start();
+        document.getElementById('menu-trigger-btn')?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen, setIsMenuOpen, lenis]);
 
   const goToBottom = () => {
     setIsMenuOpen(false);
@@ -144,13 +147,10 @@ function MenuLinks() {
           menuLinksItemsRef.current[index + 1] = el;
         }}
         key={link.title}
-        className={clsx(
-          styles.menuListItem,
-          pathname === link.href && styles.menuListItemActive,
-        )}
+        className={clsx(styles.menuListItem, pathname === link.href && styles.menuListItemActive)}
       >
         {link.href !== undefined ? (
-          <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href} onClick={() => setIsMenuOpen(false)}>
+          <Link aria-label={`Go ${link.title}`} aria-current={pathname === link.href ? 'page' : undefined} scroll={false} href={link.href} onClick={() => setIsMenuOpen(false)}>
             <span>{link.title}</span>
           </Link>
         ) : (
@@ -172,8 +172,8 @@ function MenuLinks() {
     ));
 
   return (
-    <nav id="menu" ref={menuRef} className={styles.menu}>
-      <div className={clsx(styles.menuWrapper, 'layout-block-inner')}>
+    <nav id="menu" ref={menuRef} aria-label="Main navigation" aria-hidden={!isMenuOpen} className={styles.menu}>
+      <div data-lenis-prevent className={clsx(styles.menuWrapper, 'layout-block-inner')}>
         <div
           ref={(el) => {
             menuLinksItemsRef.current[0] = el;
@@ -196,12 +196,7 @@ function MenuLinks() {
               key={link.title}
               className={styles.menuListItem}
             >
-              <Link
-                aria-label={`Go ${link.title}`}
-                scroll={false}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-              >
+              <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href} onClick={() => setIsMenuOpen(false)}>
                 <span>{link.title}</span>
               </Link>
             </div>
@@ -209,18 +204,14 @@ function MenuLinks() {
         </div>
         <div
           ref={(el) => {
-            menuLinksItemsRef.current[
-              menuLinks.length + projectsLinks.length + 3
-            ] = el;
+            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
           }}
           className={styles.menuList}
         >
           <div
             role="presentation"
             ref={(el) => {
-              menuLinksItemsRef.current[
-                menuLinks.length + projectsLinks.length + 3
-              ] = el;
+              menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 3] = el;
             }}
             className={styles.menuListItem}
           >
@@ -240,18 +231,14 @@ function MenuLinks() {
         </div>
         <div
           ref={(el) => {
-            menuLinksItemsRef.current[
-              menuLinks.length + projectsLinks.length + 4
-            ] = el;
+            menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + 4] = el;
           }}
           className={styles.menuList}
         >
           {footerLinks.map((link, index) => (
             <div
               ref={(el) => {
-                menuLinksItemsRef.current[
-                  menuLinks.length + projectsLinks.length + index + 4
-                ] = el;
+                menuLinksItemsRef.current[menuLinks.length + projectsLinks.length + index + 4] = el;
               }}
               key={link.title}
               className={styles.menuListItem}
@@ -270,14 +257,17 @@ function MenuLinks() {
           ))}
         </div>
         <button
+          ref={closeBtnRef}
           type="button"
+          aria-label="Close menu"
           onClick={() => {
             setIsMenuOpen(false);
             lenis?.start();
+            document.getElementById('menu-trigger-btn')?.focus();
           }}
           className={styles.menuClose}
         >
-          <p>&#10005;</p>
+          <p aria-hidden="true">&#10005;</p>
         </button>
       </div>
     </nav>

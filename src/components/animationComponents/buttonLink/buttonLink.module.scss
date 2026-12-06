@@ -19,7 +19,8 @@
     height: 9vw;
     padding: 0 4vw 0 4vw;
   }
-  &:hover {
+  &:hover,
+  &:focus-visible {
     .ball {
       width: 25vw;
       height: 25vw;
@@ -76,6 +77,8 @@
 
   .ball {
     position: absolute;
+    top: 50%;
+    left: 50%;
     display: block;
     width: 0;
     height: 0;

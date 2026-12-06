@@ -16,24 +16,6 @@
   overflow: hidden;
 }
 
-.heroAura {
-  position: absolute;
-  top: -14%;
-  right: -8%;
-  width: clamp(320px, 46vw, 680px);
-  height: clamp(320px, 46vw, 680px);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(242, 255, 189, 0.52) 0%,
-    rgba(14, 165, 233, 0.14) 44%,
-    transparent 72%
-  );
-  filter: blur(42px);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .heroTop {
   position: relative;
   z-index: 1;
@@ -288,35 +270,22 @@
     gap: 1.25rem;
     overflow: hidden;
 
-    .manifestoGlow {
-      position: absolute;
-      width: clamp(320px, 50vw, 720px);
-      height: clamp(220px, 34vw, 480px);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(99, 102, 241, 0.14) 0%,
-        rgba(242, 255, 189, 0.24) 48%,
-        transparent 75%
-      );
-      filter: blur(48px);
-      pointer-events: none;
-    }
-
     .manifestoQuoteGlyph {
       position: absolute;
-      top: 12svh;
-      left: 8%;
+      top: 10svh;
+      left: 50%;
+      transform: translateX(-50%);
       font-family: Georgia, serif;
-      font-size: clamp(7rem, 16vw, 15rem);
+      font-size: clamp(7rem, 15vw, 14rem);
       line-height: 1;
-      opacity: 0.055;
+      opacity: 0.045;
       pointer-events: none;
       user-select: none;
     }
 
     .manifestoEyebrow {
       position: relative;
+      text-align: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.76rem;
       letter-spacing: 0.18em;
@@ -325,10 +294,14 @@
 
     .manifestoText {
       position: relative;
-      max-width: 24ch;
+      width: 100%;
+      max-width: 30ch;
       margin: 0 auto;
+      text-align: center;
 
       > div {
+        width: 100%;
+        max-width: 100%;
         perspective: 1000px;
       }
     }

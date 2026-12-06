@@ -308,7 +308,6 @@ function Page() {
 
       {/* === BEAT 1: PARALLAX CURTAIN HERO === */}
       <section ref={heroRef} className={clsx(styles.heroRoot, 'layout-block-inner')}>
-        <div className={styles.heroAura} aria-hidden="true" />
         <div className={styles.heroTop}>
           <div>
             <div className={styles.eyebrowRow}>
@@ -367,8 +366,9 @@ function Page() {
       {/* === BEAT 2: 3D WORD MANIFESTO & GIANT METRICS === */}
       <section ref={manifestoRef} className={clsx(styles.manifestoSection, 'layout-block-inner')}>
         <div className={styles.manifestoSticky}>
-          <div className={styles.manifestoGlow} aria-hidden="true" />
-          <span className={styles.manifestoQuoteGlyph} aria-hidden="true">“</span>
+          <span className={styles.manifestoQuoteGlyph} aria-hidden="true">
+            “
+          </span>
           <span className={styles.manifestoEyebrow}>01 // ENGINEERING PHILOSOPHY</span>
           <h2 className={clsx('h3', styles.manifestoText)}>
             {!isLoading && (
@@ -437,6 +437,7 @@ function Page() {
                       <button
                         key={item.name}
                         type="button"
+                        aria-expanded={isOpen}
                         onClick={() => setActiveSkill(isOpen ? null : key)}
                         onMouseEnter={() => {
                           if (!isMobile) setActiveSkill(key);

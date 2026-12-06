@@ -9,26 +9,23 @@ import styles from '@src/components/animationComponents/buttonLink/buttonLink.mo
 function ButtonLink({ href = '#', label, target = false, download = undefined, onClick }) {
   const buttonRef = useRef(null);
   const spanRef = useRef(null);
-  const relsRef = useRef({ relX: 0, relY: 0 });
+  const relsRef = useRef({ relX: 50, relY: 50 });
 
   const handleMouseEnter = useCallback((e) => {
     const button = buttonRef.current;
     const span = spanRef.current;
     if (!button || !span) return;
 
-    const { clientY } = e;
+    const { clientX, clientY } = e;
     const parentOffset = button.getBoundingClientRect();
     const isTop = clientY < parentOffset.top + parentOffset.height / 2;
-    const relX = ((e.pageX - parentOffset.left) / parentOffset.width) * 100;
+    const relX = parentOffset.width ? ((clientX - parentOffset.left) / parentOffset.width) * 100 : 50;
     const relY = isTop ? 0 : 100;
 
     relsRef.current = { relX, relY };
 
+    gsap.killTweensOf(span);
     gsap.set(span, { top: `${relY}%`, left: `${relX}%` });
-    gsap.to(span, {
-      duration: 0.6,
-      ease: 'cubic-bezier(.4,0,.1,1)',
-    });
   }, []);
 
   const handleMouseLeave = useCallback(() => {
@@ -40,29 +37,44 @@ function ButtonLink({ href = '#', label, target = false, download = undefined, o
       duration: 0.6,
       top: `${relY}%`,
       left: `${relX}%`,
-      ease: 'cubic-bezier(.4,0,.1,1)',
+      ease: 'power3.out',
+      overwrite: 'auto',
     });
   }, []);
 
-  const handleClick = useCallback(
-    (e) => {
-      if (onClick) {
-        if (!href || href === '#' || href.startsWith('mailto:')) {
-          e.preventDefault();
-        }
-        onClick(e);
-      }
-    },
-    [onClick, href],
+  const isButtonAction = Boolean(onClick && (!href || href === '#' || href.startsWith('mailto:')));
+
+  const innerContent = (
+    <>
+      <span className={clsx('p-x', styles.labelClassic)}>{label}</span>
+      <Arrow className={styles.arrowClassic} />
+      <span className={styles.ball} ref={spanRef} aria-hidden="true" />
+    </>
   );
 
-  return (
-    <Link target={target ? '_blank' : undefined} rel={target ? 'noopener noreferrer' : undefined} download={download} aria-label={label} scroll={false} href={href} onClick={handleClick}>
-      <button type="button" aria-label={label} ref={buttonRef} className={clsx('p-xs', styles.btnPosnawr)} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <span className={clsx('p-x', styles.labelClassic)}>{label}</span>
-        <Arrow className={styles.arrowClassic} />
-        <span className={styles.ball} ref={spanRef} />
+  if (isButtonAction) {
+    return (
+      <button type="button" aria-label={label} ref={buttonRef} className={clsx('p-xs', styles.btnPosnawr)} onClick={onClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+        {innerContent}
       </button>
+    );
+  }
+
+  return (
+    <Link
+      ref={buttonRef}
+      target={target && !download ? '_blank' : undefined}
+      rel={target && !download ? 'noopener noreferrer' : undefined}
+      download={download}
+      aria-label={label}
+      scroll={false}
+      href={href}
+      onClick={onClick}
+      className={clsx('p-xs', styles.btnPosnawr)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {innerContent}
     </Link>
   );
 }

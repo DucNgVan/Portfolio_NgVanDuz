@@ -9,9 +9,14 @@ function InfiniteText({ text, length, className, hasStroke = true }) {
 
   useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
+    if (!container || !container.children[0]) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
     const containerWidth = container.getBoundingClientRect().width;
     const itemWidth = container.children[0].getBoundingClientRect().width;
-    const initialOffset = ((2 * itemWidth) / containerWidth) * 100 * -1;
+    const initialOffset = containerWidth ? ((2 * itemWidth) / containerWidth) * 100 * -1 : 0;
 
     gsap.set(container, {
       xPercent: `${initialOffset}`,
@@ -36,14 +41,7 @@ function InfiniteText({ text, length, className, hasStroke = true }) {
   return (
     <div ref={containerRef} className={styles.root}>
       {Array.from({ length }, (_, index) => (
-        <div
-          key={`${index}-${text}`}
-          className={clsx(
-            styles.infiniteItem,
-            index % 2 === 0 && hasStroke && styles.stroke,
-            className,
-          )}
-        >
+        <div key={`${index}-${text}`} aria-hidden={index > 0 ? 'true' : undefined} className={clsx(styles.infiniteItem, index % 2 === 0 && hasStroke && styles.stroke, className)}>
           <span>{text}</span>
         </div>
       ))}

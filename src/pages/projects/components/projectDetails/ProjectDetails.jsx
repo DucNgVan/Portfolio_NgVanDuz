@@ -1,12 +1,24 @@
 /* eslint-disable react/no-array-index-key */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Link from 'next/link';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import clsx from 'clsx';
 import styles from '@src/pages/projects/components/projectDetails/styles/projectDetails.module.scss';
+import { useShallow } from 'zustand/react/shallow';
+import { useStore } from '@src/store';
 
 function ProjectDetails({ project }) {
   const [showSchema, setShowSchema] = useState(false);
+  const [lenis] = useStore(useShallow((state) => [state.lenis]));
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      lenis?.resize();
+      ScrollTrigger.refresh();
+    }, 40);
+    return () => clearTimeout(timer);
+  }, [showSchema, lenis]);
 
   return (
     <div className={styles.root} style={{ '--proj-accent': project.fluidColor || '#ff6a3d' }}>
@@ -51,7 +63,7 @@ function ProjectDetails({ project }) {
             </span>
             <span className={styles.dbSub}>{project.database.modelType}</span>
 
-            <button type="button" className={styles.schemaToggle} onClick={() => setShowSchema((v) => !v)}>
+            <button type="button" aria-expanded={showSchema} className={styles.schemaToggle} onClick={() => setShowSchema((v) => !v)}>
               {showSchema ? '− Hide Schema Notes' : '+ Schema & Engineering'}
             </button>
 

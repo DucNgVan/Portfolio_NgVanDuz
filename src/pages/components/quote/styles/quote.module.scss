@@ -20,35 +20,22 @@
     overflow: hidden;
   }
 
-  .ambientGlow {
-    position: absolute;
-    width: clamp(320px, 54vw, 760px);
-    height: clamp(240px, 38vw, 520px);
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(242, 255, 189, 0.34) 0%,
-      rgba(99, 102, 241, 0.1) 50%,
-      transparent 74%
-    );
-    filter: blur(50px);
-    pointer-events: none;
-  }
-
   .quoteWatermark {
     position: absolute;
-    top: 12svh;
-    left: 6%;
+    top: 10svh;
+    left: 50%;
+    transform: translateX(-50%);
     font-family: Georgia, serif;
-    font-size: clamp(7rem, 16vw, 14rem);
+    font-size: clamp(7rem, 15vw, 13rem);
     line-height: 1;
-    opacity: 0.05;
+    opacity: 0.045;
     pointer-events: none;
     user-select: none;
   }
 
   .eyebrow {
     position: relative;
+    text-align: center;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.74rem;
     letter-spacing: 0.18em;
@@ -59,6 +46,8 @@
     position: relative;
     text-align: center;
     width: 100%;
+    display: flex;
+    justify-content: center;
     > div {
       perspective: 1000px;
     }
@@ -68,14 +57,5 @@
 :global(html[data-theme='dark']) {
   .root {
     background-image: radial-gradient(rgba(240, 244, 241, 0.065) 1px, transparent 1px);
-  }
-
-  .root .ambientGlow {
-    background: radial-gradient(
-      circle,
-      rgba(255, 106, 61, 0.18) 0%,
-      rgba(99, 102, 241, 0.12) 50%,
-      transparent 74%
-    );
   }
 }

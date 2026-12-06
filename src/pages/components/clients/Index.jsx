@@ -1,8 +1,5 @@
 /* eslint-disable react/no-array-index-key */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
 import Arrow from '@src/components/imageComponents/Arrow';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
@@ -11,40 +8,77 @@ import certificates from '@src/constants/certificates';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import styles from '@src/pages/components/clients/styles/clients.module.scss';
+import { useShallow } from 'zustand/react/shallow';
+import { useStore } from '@src/store';
 
 function Clients() {
   // Showcase the 6 distinct honors (excluding duplicate participation cert on home, full 7 on /certificates)
   const homeCerts = certificates.filter((c) => c.id !== 'cert-bootcamp-bv199');
+  const [lenis] = useStore(useShallow((state) => [state.lenis]));
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomCert, setZoomCert] = useState(null);
   const stageContentRef = useRef(null);
+  const tabRefs = useRef([]);
+  const closeBtnRef = useRef(null);
+  const zoomTriggerRef = useRef(null);
 
   const activeCert = homeCerts[activeIndex] || homeCerts[0];
 
+  const closeZoom = useCallback(() => {
+    setZoomCert(null);
+    setTimeout(() => {
+      zoomTriggerRef.current?.focus();
+    }, 30);
+  }, []);
+
   useEffect(() => {
     if (!stageContentRef.current) return;
-    gsap.fromTo(
-      stageContentRef.current,
-      { y: 14, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', overwrite: true },
-    );
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    gsap.fromTo(stageContentRef.current, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', overwrite: true });
   }, [activeIndex]);
 
   useEffect(() => {
+    if (!zoomCert) return undefined;
+    lenis?.stop();
+    const focusTimer = setTimeout(() => closeBtnRef.current?.focus(), 40);
     const onKey = (e) => {
-      if (e.key === 'Escape') setZoomCert(null);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeZoom();
+      }
     };
-    if (zoomCert) window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [zoomCert]);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey);
+      lenis?.start();
+    };
+  }, [zoomCert, lenis, closeZoom]);
+
+  const handleTabKeyDown = (e, idx) => {
+    const count = homeCerts.length;
+    let nextIdx = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      nextIdx = (idx + 1) % count;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIdx = 0;
+    } else if (e.key === 'End') {
+      nextIdx = count - 1;
+    }
+    if (nextIdx !== null) {
+      e.preventDefault();
+      setActiveIndex(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <>
-      <section
-        id="honors"
-        data-section="honors"
-        className={clsx(styles.root, 'layout-block-inner')}
-      >
+      <section id="honors" data-section="honors" className={clsx(styles.root, 'layout-block-inner')}>
         <div className={styles.headerRow}>
           <h1 className="h1">
             <AppearByWords>Honors & Awards</AppearByWords>
@@ -56,21 +90,25 @@ function Clients() {
 
         <div className={styles.exhibitionGrid}>
           {/* Left: Minimal Interactive Award Selector */}
-          <div className={styles.selectorList} role="tablist">
+          <div className={styles.selectorList} role="tablist" aria-label="Honors and awards">
             {homeCerts.map((cert, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <button
                   key={cert.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`honor-tab-${cert.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="honor-tabpanel"
+                  tabIndex={isSelected ? 0 : -1}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
-                  className={clsx(
-                    styles.selectorRow,
-                    isSelected && styles.selectorActive,
-                  )}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={clsx(styles.selectorRow, isSelected && styles.selectorActive)}
                 >
                   <span className={styles.rowNum}>0{idx + 1}</span>
                   <div className={styles.rowMain}>
@@ -80,7 +118,7 @@ function Clients() {
                     </span>
                   </div>
                   <span className={styles.rowBadge}>{cert.milestoneBadge}</span>
-                  <span className={styles.rowArrow}>
+                  <span className={styles.rowArrow} aria-hidden="true">
                     <Arrow className={styles.arrowIcon} />
                   </span>
                 </button>
@@ -89,28 +127,33 @@ function Clients() {
           </div>
 
           {/* Right: Gallery Print Frame & Concise Story */}
-          <div className={styles.stageCard}>
+          <div id="honor-tabpanel" role="tabpanel" aria-labelledby={`honor-tab-${activeCert.id}`} className={styles.stageCard}>
             <div ref={stageContentRef} className={styles.stageInner}>
               <div className={styles.stageTopMeta}>
                 <span className={styles.issuerText}>{activeCert.issuer}</span>
-                <span className={styles.decisionCode}>
-                  {activeCert.decision}
-                </span>
+                <span className={styles.decisionCode}>{activeCert.decision}</span>
               </div>
 
               <div
+                ref={zoomTriggerRef}
+                role="button"
+                tabIndex={0}
+                aria-label={`Zoom certificate: ${activeCert.title}`}
                 className={styles.printMat}
                 onClick={() => setZoomCert(activeCert)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setZoomCert(activeCert);
+                  }
+                }}
               >
                 <div className={styles.printSheet}>
-                  <Image
-                    src={activeCert.image}
-                    alt={activeCert.title}
-                    fill
-                    sizes="(max-width: 812px) 92vw, 44vw"
-                  />
+                  <Image src={activeCert.image} alt={activeCert.title} fill sizes="(max-width: 812px) 92vw, 44vw" />
                 </div>
-                <span className={styles.zoomChip}>Zoom ↗</span>
+                <span className={styles.zoomChip} aria-hidden="true">
+                  Zoom ↗
+                </span>
               </div>
 
               <div className={styles.storyBox}>
@@ -130,45 +173,32 @@ function Clients() {
                   ))}
                 </div>
 
-                {activeCert.confidentialNote && (
-                  <p className={styles.ndaNote}>
-                    {activeCert.confidentialNote}
-                  </p>
-                )}
+                {activeCert.confidentialNote && <p className={styles.ndaNote}>{activeCert.confidentialNote}</p>}
               </div>
             </div>
           </div>
         </div>
 
         <div className={styles.ctaRow}>
-          <ButtonLink
-            href="/certificates"
-            label={`VIEW ALL ${certificates.length} CERTIFICATES`}
-          />
+          <ButtonLink href="/certificates" label={`VIEW ALL ${certificates.length} CERTIFICATES`} />
         </div>
       </section>
 
       {zoomCert && (
-        <div className={styles.zoomBackdrop} onClick={() => setZoomCert(null)}>
-          <div
-            className={styles.zoomDialog}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className={styles.closeBtn}
-              onClick={() => setZoomCert(null)}
-              aria-label="Close preview"
-            >
-              ✕
+        <div
+          data-lenis-prevent
+          role="presentation"
+          className={styles.zoomBackdrop}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeZoom();
+          }}
+        >
+          <div role="dialog" aria-modal="true" aria-label={zoomCert.title} className={styles.zoomDialog}>
+            <button ref={closeBtnRef} type="button" className={styles.closeBtn} onClick={closeZoom} aria-label="Close preview">
+              <span aria-hidden="true">✕</span>
             </button>
             <div className={styles.zoomImgWrap}>
-              <Image
-                src={zoomCert.image}
-                alt={zoomCert.title}
-                fill
-                sizes="100vw"
-              />
+              <Image src={zoomCert.image} alt={zoomCert.title} fill sizes="100vw" />
             </div>
           </div>
         </div>

@@ -1,3 +1,5 @@
 .next
+.next-dev
+.agents/
 dist
 node_modules/

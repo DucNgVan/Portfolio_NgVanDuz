@@ -76,16 +76,41 @@ body.admin-mode {
   opacity: 0.65;
   pointer-events: none;
   animation: noise 1s steps(2) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 a,
 button,
-input,
 label,
-textarea,
 select {
   color: inherit;
   cursor: pointer;
+}
+
+input,
+textarea {
+  color: inherit;
+  cursor: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible {
+  outline: 2px solid var(--fillColor);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+main:focus {
+  outline: none;
 }
 
 section {

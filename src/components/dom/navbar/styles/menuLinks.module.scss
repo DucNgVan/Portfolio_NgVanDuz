@@ -52,6 +52,8 @@
     @include mobile {
       height: 6vw;
       width: 6vw;
+      min-height: 40px;
+      min-width: 40px;
       > p {
         line-height: 0.4;
         font-size: 3.8vw;
@@ -68,7 +70,7 @@
     font-size: 2.3vw;
     line-height: 130%;
     font-weight: 550;
-    color: var(--accentColor);
+    color: var(--menuFontColor, var(--white));
     display: inline-block;
     @include mobile {
       font-size: 5.9vw;

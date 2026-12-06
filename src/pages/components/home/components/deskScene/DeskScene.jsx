@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * DeskScene – bàn học dạng line-art (nét thẳng, gọn) với đèn học kéo dây để đổi light / dark mode.
@@ -20,11 +20,7 @@ const CHAIN_X = 706;
 const PULL_MAX = 44;
 const PULL_TRIGGER = 16;
 
-export default function DeskScene({
-  defaultTheme = "light",
-  onThemeChange,
-  syncDocument = true,
-}) {
+export default function DeskScene({ defaultTheme = 'light', onThemeChange, syncDocument = true }) {
   const [theme, setTheme] = useState(defaultTheme);
   const [mounted, setMounted] = useState(false);
   const [pull, setPull] = useState(0);
@@ -34,28 +30,31 @@ export default function DeskScene({
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
       setTheme(saved);
       if (syncDocument) {
-        document.documentElement.setAttribute("data-theme", saved);
+        document.documentElement.setAttribute('data-theme', saved);
       }
       onThemeChange?.(saved);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [syncDocument]);
 
   useEffect(() => {
     if (mounted && syncDocument) {
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute('data-theme', theme);
     }
   }, [theme, mounted, syncDocument]);
 
   const toggle = () => {
     setTheme((t) => {
-      const next = t === "light" ? "dark" : "light";
+      const next = t === 'light' ? 'dark' : 'light';
       try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
+        localStorage.setItem('theme', next);
+      } catch (e) {
+        // Ignore storage quota / private mode error
+      }
       onThemeChange?.(next);
       return next;
     });
@@ -82,7 +81,7 @@ export default function DeskScene({
     setPull(0);
   };
   const onKey = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       setPull(PULL_TRIGGER + 6);
       toggle();
@@ -91,18 +90,8 @@ export default function DeskScene({
   };
 
   return (
-    <div
-      className="dsk"
-      data-theme={mounted ? theme : defaultTheme}
-      suppressHydrationWarning
-    >
-      <svg
-        ref={svgRef}
-        viewBox="0 0 900 430"
-        preserveAspectRatio="xMidYMax meet"
-        role="img"
-        aria-label="Desk with computer and lamp. Pull the lamp cord to toggle light or dark theme."
-      >
+    <div className="dsk" data-theme={mounted ? theme : defaultTheme} suppressHydrationWarning>
+      <svg ref={svgRef} viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Desk with computer and lamp. Pull the lamp cord to toggle light or dark theme.">
         <defs>
           <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffd98a" stopOpacity="0.5" />
@@ -116,13 +105,7 @@ export default function DeskScene({
         {/* chùm sáng của đèn (chỉ hiện ở dark mode) */}
         <polygon className="beam" points="668,184 752,200 800,334 470,334" fill="url(#beamGrad)" />
 
-        <g
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
+        <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           {/* ===== BÀN ===== */}
           <path className="paper" d="M40 332 H860 V346 H40 Z" />
           <path d="M88 346 V424 M812 346 V424 M88 392 H812" />
@@ -136,8 +119,8 @@ export default function DeskScene({
           <path d="M78 266 H116" strokeWidth="1.6" />
 
           {/* cốc cà phê */}
-          <path className="paper" d="M178 296 H214 L210 332 H182 Z" style={{ stroke: "var(--cup)" }} />
-          <path d="M213 304 H224 V320 H212" style={{ stroke: "var(--cup)" }} />
+          <path className="paper" d="M178 296 H214 L210 332 H182 Z" style={{ stroke: 'var(--cup)' }} />
+          <path d="M213 304 H224 V320 H212" style={{ stroke: 'var(--cup)' }} />
           <path className="steam" d="M192 286 V268 M203 286 V268" strokeWidth="1.8" />
 
           {/* ===== MÀN HÌNH ===== */}
@@ -147,19 +130,27 @@ export default function DeskScene({
           <rect className="screen" x="264" y="110" width="262" height="146" rx="4" />
           {/* code trên màn hình */}
           <g className="code-text" clipPath="url(#screenClip)">
-            <text x="274" y="132"><tspan className="tag">{"<DucNgVan>"}</tspan></text>
+            <text x="274" y="132">
+              <tspan className="tag">{'<DucNgVan>'}</tspan>
+            </text>
             <text x="282" y="152">
-              <tspan className="tag">{"<h1>"}</tspan>Software Engineering<tspan className="tag">{"</h1>"}</tspan>
+              <tspan className="tag">{'<h1>'}</tspan>Software Engineering<tspan className="tag">{'</h1>'}</tspan>
             </text>
             <text x="282" y="172">
-              <tspan className="dim">{"{"}</tspan>projects.map(p <tspan className="tag">{"=>"}</tspan>
+              <tspan className="dim">{'{'}</tspan>projects.map(p <tspan className="tag">{'=>'}</tspan>
             </text>
             <text x="294" y="192">
-              <tspan className="tag">{"<Project"}</tspan> key=<tspan className="dim">{"{p}"}</tspan> <tspan className="tag">{"/>"}</tspan>
+              <tspan className="tag">{'<Project'}</tspan> key=<tspan className="dim">{'{p}'}</tspan> <tspan className="tag">{'/>'}</tspan>
             </text>
-            <text x="282" y="212"><tspan className="dim">{")}"}</tspan></text>
-            <text x="274" y="232"><tspan className="tag">{"</DucNgVan>"}</tspan></text>
-            <text x="274" y="248" className="dim">{"// ready for internship"}</text>
+            <text x="282" y="212">
+              <tspan className="dim">{')}'}</tspan>
+            </text>
+            <text x="274" y="232">
+              <tspan className="tag">{'</DucNgVan>'}</tspan>
+            </text>
+            <text x="274" y="248" className="dim">
+              &#47;&#47; ready for internship
+            </text>
             <rect className="caret cursor" x="424" y="238" width="7" height="12" />
           </g>
 
@@ -172,7 +163,7 @@ export default function DeskScene({
           <rect className="paper" x="574" y="168" width="78" height="164" rx="6" />
           <path d="M588 190 H638 M588 200 H638 M588 210 H638 M588 220 H638" strokeWidth="1.6" />
           <circle cx="613" cy="290" r="9" />
-          <circle cx="613" cy="290" r="2.5" className="bulb" style={{ fill: "var(--accent)" }} />
+          <circle cx="613" cy="290" r="2.5" className="bulb" style={{ fill: 'var(--accent)' }} />
           <path d="M588 312 H638" strokeWidth="1.6" />
 
           {/* ===== ĐÈN HỌC ===== */}
@@ -183,11 +174,11 @@ export default function DeskScene({
 
           {/* dây kéo (vẽ trước chụp đèn để chụp che phần đầu dây) */}
           <g
-            className={`chain${dragging ? " dragging" : ""}`}
+            className={`chain${dragging ? ' dragging' : ''}`}
             role="button"
             tabIndex={0}
             aria-label="Pull lamp cord to toggle light or dark theme"
-            aria-pressed={mounted ? theme === "dark" : false}
+            aria-pressed={mounted ? theme === 'dark' : false}
             onPointerDown={onDown}
             onPointerMove={onMove}
             onPointerUp={onUp}
@@ -197,8 +188,8 @@ export default function DeskScene({
             <g className="chain-move" style={{ transform: `translateY(${pull}px)` }}>
               <line x1={CHAIN_X} y1="130" x2={CHAIN_X} y2="258" strokeWidth="1.6" />
               <circle className="bead paper" cx={CHAIN_X} cy="266" r="7" />
-              {/* vùng bấm rộng hơn cho dễ nắm */}
-              <rect x={CHAIN_X - 18} y="200" width="36" height="86" fill="transparent" stroke="none" />
+              {/* vùng bấm rộng hơn cho dễ nắm trên cả desktop lẫn mobile */}
+              <rect x={CHAIN_X - 54} y="165" width="108" height="126" fill="transparent" stroke="none" />
             </g>
           </g>
 
@@ -212,7 +203,7 @@ export default function DeskScene({
       </svg>
 
       <span className="hint" aria-hidden="true" suppressHydrationWarning>
-        {mounted && theme === "dark" ? "Pull cord to turn off light" : "Pull cord to turn on light"}
+        {mounted && theme === 'dark' ? 'Pull cord to turn off light' : 'Pull cord to turn on light'}
       </span>
     </div>
   );

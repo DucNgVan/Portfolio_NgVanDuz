@@ -10,13 +10,12 @@ function AppearByWords({ children }) {
   useSplitAnimation(animationContainerRef, styles);
 
   return (
-    <span
-      ref={animationContainerRef}
-      className={clsx(styles.title, intersected && styles.visible)}
-      aria-hidden="true"
-    >
-      {children}
-    </span>
+    <>
+      <span className="sr-only">{children}</span>
+      <span ref={animationContainerRef} className={clsx(styles.title, intersected && styles.visible)} aria-hidden="true">
+        {children}
+      </span>
+    </>
   );
 }
 

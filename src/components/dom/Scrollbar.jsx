@@ -10,39 +10,38 @@ function Scrollbar() {
   const progressBar = useRef();
   const scrollbarRef = useRef();
   const fadeTimeoutRef = useRef(null);
-  const [isLoading, isMenuOpen] = useStore(
-    useShallow((state) => [state.isLoading, state.isMenuOpen]),
-  );
+  const [isLoading, isMenuOpen] = useStore(useShallow((state) => [state.isLoading, state.isMenuOpen]));
 
   const updateScrollbar = (scroll, limit) => {
     if (!progressBar.current || !limit) return;
     const progress = scroll / limit;
     const maxTopValueInVh = 80 - 6;
-    const newTopValueInVh = Math.min(
-      maxTopValueInVh,
-      Math.max(0, progress * maxTopValueInVh),
-    );
+    const newTopValueInVh = Math.min(maxTopValueInVh, Math.max(0, progress * maxTopValueInVh));
 
     gsap.to(progressBar.current, {
       top: `${newTopValueInVh}svh`,
       duration: 0.3,
+      overwrite: 'auto',
     });
   };
 
-  useScroll(({ scroll, limit }) => {
-    if (!scrollbarRef.current || !progressBar.current) return;
-    if (!isLoading && !isMenuOpen) {
-      gsap.to(scrollbarRef.current, { opacity: 1, duration: 0.3 });
-      updateScrollbar(scroll, limit);
+  useScroll(
+    ({ scroll, limit }) => {
+      if (!scrollbarRef.current || !progressBar.current) return;
+      if (!isLoading && !isMenuOpen) {
+        gsap.to(scrollbarRef.current, { opacity: 1, duration: 0.3, overwrite: 'auto' });
+        updateScrollbar(scroll, limit);
 
-      clearTimeout(fadeTimeoutRef.current);
-      fadeTimeoutRef.current = setTimeout(() => {
-        if (scrollbarRef.current) {
-          gsap.to(scrollbarRef.current, { opacity: 0, duration: 0.5 });
-        }
-      }, 1500);
-    }
-  }, [isLoading, isMenuOpen]);
+        clearTimeout(fadeTimeoutRef.current);
+        fadeTimeoutRef.current = setTimeout(() => {
+          if (scrollbarRef.current) {
+            gsap.to(scrollbarRef.current, { opacity: 0, duration: 0.5, overwrite: 'auto' });
+          }
+        }, 1500);
+      }
+    },
+    [isLoading, isMenuOpen],
+  );
 
   useEffect(
     () => () => {
@@ -52,13 +51,7 @@ function Scrollbar() {
   );
 
   return (
-    <div
-      id="scrollbar"
-      ref={scrollbarRef}
-      className={styles.scrollbar}
-      style={isLoading ? { opacity: 0, pointerEvents: 'none' } : undefined}
-      aria-hidden="true"
-    >
+    <div id="scrollbar" ref={scrollbarRef} className={styles.scrollbar} style={isLoading ? { opacity: 0, pointerEvents: 'none' } : undefined} aria-hidden="true">
       <div ref={progressBar} className={styles.inner} />
     </div>
   );
