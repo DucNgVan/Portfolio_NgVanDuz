@@ -1,0 +1,154 @@
+@import '@src/styles/functions';
+
+.horizSection {
+  position: relative;
+  width: 100%;
+  height: 250svh;
+  background-color: var(--white);
+  color: var(--black);
+  padding: 0;
+
+  @include mobile {
+    height: auto;
+    padding: calc(var(--layout-columns-gap) * 3) 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    height: auto;
+    padding: calc(var(--layout-columns-gap) * 3) 0;
+  }
+
+  .horizSticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include mobile {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+  }
+
+  .horizTop {
+    margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
+
+    span {
+      display: block;
+      opacity: 0.5;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  .horizTrack {
+    display: flex;
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding: 0 var(--layout-margin);
+    width: max-content;
+    will-change: transform;
+
+    @include mobile {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      width: 100%;
+      will-change: auto;
+    }
+  }
+
+  .horizCard {
+    position: relative;
+    width: clamp(300px, 32vw, 460px);
+    padding: clamp(1.75rem, 2.8vw, 3rem);
+    border-radius: 1.5rem;
+    background-color: var(--accentColor);
+    border: 1px solid rgba(128, 128, 128, 0.16);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-shrink: 0;
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--step-accent, #0ea5e9);
+      opacity: 0.85;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--step-accent, #0ea5e9) 0%, transparent 70%);
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    @include mobile {
+      width: 100%;
+      border-radius: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      width: 100%;
+      transition: none;
+    }
+
+    .horizCardTop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stepDot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--step-accent, #0ea5e9);
+      box-shadow: 0 0 12px var(--step-accent, #0ea5e9);
+    }
+
+    .bigStroke {
+      font-size: clamp(3.5rem, 6.5vw, 6.8rem);
+      font-weight: 800;
+      line-height: 0.95;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--black);
+      opacity: 0.35;
+    }
+
+    p {
+      opacity: 0.72;
+    }
+  }
+}

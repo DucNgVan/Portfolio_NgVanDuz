@@ -40,3 +40,7 @@ certs/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python bytecode
+__pycache__/
+*.py[cod]

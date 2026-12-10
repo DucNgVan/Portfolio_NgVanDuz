@@ -39,10 +39,16 @@
     }
 
     .descWrapperBottom {
-      grid-column: 9 / 15;
+      grid-column: 9 / 17;
+      width: calc(53vw * 2415 / 3912);
+      max-width: 100%;
+      justify-self: center;
+      margin: 0 auto;
       @include mobile {
         grid-column: 1 / 7;
-        margin-top: calc(var(--layout-columns-gap) * 1);
+        width: 100%;
+        justify-self: stretch;
+        margin: calc(var(--layout-columns-gap) * 1) 0 0;
       }
 
       .buttonContainer {
