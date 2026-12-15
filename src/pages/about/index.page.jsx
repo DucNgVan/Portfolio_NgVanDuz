@@ -2,11 +2,11 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable no-return-assign */
 import { useRef, useState } from 'react';
+import AboutBento from '@src/pages/about/components/bento/AboutBento';
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
 import AppearTitle from '@src/components/animationComponents/appearTitle/Index';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import CustomHead from '@src/components/dom/CustomHead';
-import Image from 'next/image';
 import InfiniteText from '@src/components/animationComponents/infiniteText/Index';
 import MagicBall from '@src/pages/about/components/magicball/MagicBall';
 import RotatingStamp from '@src/components/dom/RotatingStamp';
@@ -149,8 +149,6 @@ function Page() {
   const [activeSkill, setActiveSkill] = useState('0-0');
 
   const heroRef = useRef(null);
-  const bgImgRef = useRef(null);
-  const floatPortraitRef = useRef(null);
   const manifestoRef = useRef(null);
 
   const capLeftRef = useRef(null);
@@ -161,55 +159,7 @@ function Page() {
   const horizSectionRef = useRef(null);
   const horizTrackRef = useRef(null);
 
-  // 1. Hero Dual-Layer Parallax
-  useIsomorphicLayoutEffect(() => {
-    if (isLoading || !heroRef.current) return undefined;
-
-    const ctx = gsap.context(() => {
-      if (bgImgRef.current) {
-        gsap.fromTo(
-          bgImgRef.current,
-          { yPercent: -8, scale: 1.1 },
-          {
-            yPercent: 12,
-            scale: 1.1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: true,
-              scroller: document?.querySelector('main'),
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
-
-      if (floatPortraitRef.current && !isMobile) {
-        gsap.fromTo(
-          floatPortraitRef.current,
-          { yPercent: 14 },
-          {
-            yPercent: -18,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: true,
-              scroller: document?.querySelector('main'),
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
-    }, heroRef);
-
-    return () => ctx.kill();
-  }, [isLoading, isMobile]);
-
-  // 2. Sticky 3D MagicBall Capabilities (CSS sticky — zero DOM reparenting)
+  // 1. Sticky 3D MagicBall Capabilities (CSS sticky — zero DOM reparenting)
   useIsomorphicLayoutEffect(() => {
     if (isLoading || isMobile || !capRightRef.current || !windowSize.width) {
       return undefined;
@@ -331,32 +281,7 @@ function Page() {
           </div>
         </div>
 
-        <div className={styles.heroStage}>
-          <div ref={bgImgRef} className={styles.heroBgImg}>
-            <Image quality={95} src="/giats/back.webp" alt="Nguyen Van Duc" fill sizes="100vw" />
-          </div>
-
-          <div className={styles.heroStageVignette} aria-hidden="true" />
-
-          <div className={styles.stageHudTop} aria-hidden="true">
-            <span className={styles.hudPill}>
-              <i className={styles.liveDot} /> OPEN FOR INTERNSHIP · 2026
-            </span>
-            <span className={styles.hudCode}>[ ATELIER // 00 ]</span>
-          </div>
-
-          <div className={styles.stageHudBottom} aria-hidden="true">
-            <span className={styles.hudCaption}>PORTRAIT DIPTYCH · SOFTWARE &amp; 3D WEB CRAFT</span>
-          </div>
-
-          <div ref={floatPortraitRef} className={styles.floatingPortrait}>
-            <Image src="/giats/front.webp" alt="Nguyen Van Duc Portrait" fill sizes="(max-width: 812px) 45vw, 22vw" />
-            <div className={styles.portraitTag} aria-hidden="true">
-              <span>FIG. 01</span>
-              <span>DEV STUDIO</span>
-            </div>
-          </div>
-        </div>
+        <AboutBento />
 
         <div className={styles.marqueeWrap}>
           <InfiniteText text="3D Web · Polyglot DB · Mobile" length={4} />

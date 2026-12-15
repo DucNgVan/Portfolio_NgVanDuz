@@ -1,43 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/**
- * DeskScene – bàn học dạng line-art (nét thẳng, gọn) với đèn học kéo dây để đổi light / dark mode.
- *
- * Cách dùng:
- *   <div style={{ height: 470 }}>          // đặt vào đúng khung của các ô vuông cũ
- *     <DeskScene onThemeChange={(t) => console.log(t)} />
- *   </div>
- *
- * Props:
- *   defaultTheme   "light" | "dark"          (mặc định "light")
- *   onThemeChange  (theme) => void            gọi mỗi khi giật dây đèn
- *   syncDocument   boolean                    true: set <html data-theme="light|dark"> (mặc định true)
- *
- * Toàn bộ site có thể đọc theme qua CSS:  [data-theme="dark"] { ... }
- */
-
-const CHAIN_X = 706;
-const PULL_MAX = 44;
+const PULL_MAX = 52;
 const PULL_TRIGGER = 16;
 
 export default function DeskScene({ defaultTheme = 'light', onThemeChange, syncDocument = true }) {
   const [theme, setTheme] = useState(defaultTheme);
   const [mounted, setMounted] = useState(false);
+  const [animated, setAnimated] = useState(false);
+  const [flashing, setFlashing] = useState(false);
   const [pull, setPull] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const svgRef = useRef(null);
-  const drag = useRef({ startY: 0, scale: 1, moved: 0 });
+
+  const stageRef = useRef(null);
+  const rafRef = useRef(null);
+  const flashTimerRef = useRef(null);
+  const tugTimerRef = useRef(null);
+  const dragRef = useRef({ startY: 0, moved: 0 });
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved);
-      if (syncDocument) {
-        document.documentElement.setAttribute('data-theme', saved);
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        setTheme(saved);
+        if (syncDocument) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+        onThemeChange?.(saved);
       }
-      onThemeChange?.(saved);
+    } catch (e) {
+      // Ignore storage access errors in private browsing
     }
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
+      if (tugTimerRef.current) clearTimeout(tugTimerRef.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [syncDocument]);
 
@@ -47,164 +46,224 @@ export default function DeskScene({ defaultTheme = 'light', onThemeChange, syncD
     }
   }, [theme, mounted, syncDocument]);
 
-  const toggle = () => {
-    setTheme((t) => {
-      const next = t === 'light' ? 'dark' : 'light';
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {
-        // Ignore storage quota / private mode error
-      }
-      onThemeChange?.(next);
-      return next;
-    });
-  };
+  const triggerFlash = useCallback(() => {
+    setFlashing(true);
+    if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = setTimeout(() => {
+      setFlashing(false);
+    }, 620);
+  }, []);
 
-  const onDown = (e) => {
-    const rect = svgRef.current.getBoundingClientRect();
-    // quy đổi px màn hình -> đơn vị viewBox (900 rộng)
-    drag.current = { startY: e.clientY, scale: 900 / rect.width, moved: 0 };
-    e.currentTarget.setPointerCapture(e.pointerId);
+  const toggle = useCallback(
+    (withCordTug = false) => {
+      setAnimated(true);
+      triggerFlash();
+
+      if (withCordTug) {
+        setPull(26);
+        if (tugTimerRef.current) clearTimeout(tugTimerRef.current);
+        tugTimerRef.current = setTimeout(() => {
+          setPull(0);
+        }, 150);
+      }
+
+      setTheme((prev) => {
+        const next = prev === 'light' ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {
+          // Ignore storage quota / private mode error
+        }
+        onThemeChange?.(next);
+        return next;
+      });
+    },
+    [onThemeChange, triggerFlash],
+  );
+
+  const onCordPointerDown = (e) => {
+    dragRef.current = { startY: e.clientY, moved: 0 };
+    if (e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch (err) {
+        // Ignore pointer capture errors
+      }
+    }
     setDragging(true);
   };
-  const onMove = (e) => {
+
+  const onCordPointerMove = (e) => {
     if (!dragging) return;
-    const dy = (e.clientY - drag.current.startY) * drag.current.scale;
-    drag.current.moved = Math.max(drag.current.moved, Math.abs(dy));
-    setPull(Math.min(PULL_MAX, Math.max(0, dy)));
+    const dy = e.clientY - dragRef.current.startY;
+    dragRef.current.moved = Math.max(dragRef.current.moved, Math.abs(dy));
+    setPull(Math.min(PULL_MAX, Math.max(0, dy * 0.85)));
   };
-  const onUp = () => {
+
+  const onCordPointerUp = () => {
     if (!dragging) return;
-    // kéo đủ sâu, hoặc chỉ bấm nhẹ đều tính là giật dây
-    if (pull > PULL_TRIGGER || drag.current.moved < 4) toggle();
+    const wasTap = dragRef.current.moved < 5;
+    const pulledEnough = pull >= PULL_TRIGGER;
     setDragging(false);
-    setPull(0);
-  };
-  const onKey = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setPull(PULL_TRIGGER + 6);
-      toggle();
-      setTimeout(() => setPull(0), 120);
+
+    if (wasTap) {
+      toggle(true);
+    } else {
+      if (pulledEnough) toggle(false);
+      setPull(0);
     }
   };
 
+  const onCordKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle(true);
+    }
+  };
+
+  const onStagePointerMove = (e) => {
+    if (e.pointerType === 'touch' || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (!stageRef.current) return;
+      stageRef.current.style.setProperty('--mx', nx.toFixed(3));
+      stageRef.current.style.setProperty('--my', ny.toFixed(3));
+    });
+  };
+
+  const onStagePointerLeave = () => {
+    if (!stageRef.current) return;
+    stageRef.current.style.setProperty('--mx', '0');
+    stageRef.current.style.setProperty('--my', '0');
+  };
+
+  const isDark = mounted ? theme === 'dark' : defaultTheme === 'dark';
+  const pullRatio = Math.min(1, pull / PULL_MAX);
+
   return (
-    <div className="dsk" data-theme={mounted ? theme : defaultTheme} suppressHydrationWarning>
-      <svg ref={svgRef} viewBox="0 0 900 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Desk with computer and lamp. Pull the lamp cord to toggle light or dark theme.">
-        <defs>
-          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#ffd98a" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#ffd98a" stopOpacity="0.03" />
-          </linearGradient>
-          <clipPath id="screenClip">
-            <rect x="264" y="110" width="262" height="146" rx="4" />
-          </clipPath>
-        </defs>
+    <div
+      ref={stageRef}
+      className={`dsk${animated ? ' is-animated' : ''}${flashing ? ' is-flashing' : ''}`}
+      data-theme={mounted ? theme : 'server'}
+      style={{
+        '--pull-px': `${pull.toFixed(1)}px`,
+        '--pull-ratio': pullRatio.toFixed(3),
+      }}
+      onPointerMove={onStagePointerMove}
+      onPointerLeave={onStagePointerLeave}
+      suppressHydrationWarning
+    >
+      {/* ===== BASE LAYER: DARK STUDIO RIM-LIGHT SCENE ===== */}
+      <div className="dsk__scene dsk__scene--dark" aria-hidden={mounted ? !isDark : undefined}>
+        <div className="dsk__cyclorama dsk__cyclorama--dark" />
+        <div className="dsk__rim-halo" />
+        <div className="dsk__horizon" />
+        <div className="dsk__portrait-wrap">
+          <Image src="/hero/studio-dark.webp" alt="Nguyen Van Duc — Studio rim-light portrait" width={1260} height={1750} priority unoptimized draggable={false} className="dsk__portrait" />
+        </div>
+      </div>
 
-        {/* chùm sáng của đèn (chỉ hiện ở dark mode) */}
-        <polygon className="beam" points="668,184 752,200 800,334 470,334" fill="url(#beamGrad)" />
+      {/* ===== TOP LAYER: LIGHT STUDIO BACKLIGHT SCENE (RADIAL IRIS REVEAL) ===== */}
+      <div className="dsk__scene dsk__scene--light" aria-hidden={mounted ? isDark : undefined}>
+        <div className="dsk__cyclorama dsk__cyclorama--light" />
+        <div className="dsk__softbox-glow" />
+        <div className="dsk__horizon" />
+        <div className="dsk__portrait-wrap">
+          <Image src="/hero/studio-light.webp" alt="Nguyen Van Duc — Studio backlight portrait" width={1260} height={1750} priority unoptimized draggable={false} className="dsk__portrait" />
+        </div>
+      </div>
 
-        <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          {/* ===== BÀN ===== */}
-          <path className="paper" d="M40 332 H860 V346 H40 Z" />
-          <path d="M88 346 V424 M812 346 V424 M88 392 H812" />
+      {/* ===== STUDIO STROBE BLOOM ON SWITCH ===== */}
+      <div className="dsk__flash" aria-hidden="true" />
 
-          {/* sách */}
-          <rect className="paper" x="62" y="304" width="96" height="28" />
-          <path d="M62 318 H158" strokeWidth="1.6" />
-          <rect className="paper" x="72" y="278" width="80" height="26" />
-          <path d="M82 291 H130" strokeWidth="1.6" />
-          <rect className="paper" x="68" y="254" width="70" height="24" />
-          <path d="M78 266 H116" strokeWidth="1.6" />
+      {/* ===== OVERHEAD LINEAR STUDIO FIXTURE ===== */}
+      <div className="dsk__ceiling-bar" aria-hidden="true">
+        <span className="dsk__ceiling-tube" />
+      </div>
 
-          {/* cốc cà phê */}
-          <path className="paper" d="M178 296 H214 L210 332 H182 Z" style={{ stroke: 'var(--cup)' }} />
-          <path d="M213 304 H224 V320 H212" style={{ stroke: 'var(--cup)' }} />
-          <path className="steam" d="M192 286 V268 M203 286 V268" strokeWidth="1.8" />
+      {/* ===== HANGING STUDIO PULL-CORD SWITCH ===== */}
+      <div
+        className={`dsk__cord${dragging ? ' is-dragging' : ''}`}
+        role="button"
+        tabIndex={0}
+        aria-label="Pull studio cord to toggle light or dark theme"
+        aria-pressed={isDark}
+        onPointerDown={onCordPointerDown}
+        onPointerMove={onCordPointerMove}
+        onPointerUp={onCordPointerUp}
+        onPointerCancel={onCordPointerUp}
+        onKeyDown={onCordKeyDown}
+        suppressHydrationWarning
+      >
+        <span className="dsk__cord-mount" aria-hidden="true" />
+        <span className="dsk__cord-wire" aria-hidden="true" />
+        <span className="dsk__cord-handle" aria-hidden="true">
+          <span className="dsk__cord-grip" />
+          <span className="dsk__cord-led" />
+        </span>
+        <span className="dsk__cord-label" aria-hidden="true" suppressHydrationWarning>
+          <span>{isDark ? 'PULL · LIGHT ON' : 'PULL · RIM DARK'}</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M5 1.5V8.5M5 8.5L2.2 5.7M5 8.5L7.8 5.7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </div>
 
-          {/* ===== MÀN HÌNH ===== */}
-          <path d="M386 268 V304 M404 268 V304" />
-          <path className="paper" d="M346 306 H444 L436 322 H354 Z" />
-          <rect className="paper" x="250" y="96" width="290" height="174" rx="10" />
-          <rect className="screen" x="264" y="110" width="262" height="146" rx="4" />
-          {/* code trên màn hình */}
-          <g className="code-text" clipPath="url(#screenClip)">
-            <text x="274" y="132">
-              <tspan className="tag">{'<DucNgVan>'}</tspan>
-            </text>
-            <text x="282" y="152">
-              <tspan className="tag">{'<h1>'}</tspan>Software Engineering<tspan className="tag">{'</h1>'}</tspan>
-            </text>
-            <text x="282" y="172">
-              <tspan className="dim">{'{'}</tspan>projects.map(p <tspan className="tag">{'=>'}</tspan>
-            </text>
-            <text x="294" y="192">
-              <tspan className="tag">{'<Project'}</tspan> key=<tspan className="dim">{'{p}'}</tspan> <tspan className="tag">{'/>'}</tspan>
-            </text>
-            <text x="282" y="212">
-              <tspan className="dim">{')}'}</tspan>
-            </text>
-            <text x="274" y="232">
-              <tspan className="tag">{'</DucNgVan>'}</tspan>
-            </text>
-            <text x="274" y="248" className="dim">
-              &#47;&#47; ready for internship
-            </text>
-            <rect className="caret cursor" x="424" y="238" width="7" height="12" />
-          </g>
+      {/* ===== SWISS VIEWFINDER FRAME & EDITORIAL STUDIO HUD ===== */}
+      <div className="dsk__hud" aria-hidden="true">
+        <span className="dsk__corner dsk__corner--tl" />
+        <span className="dsk__corner dsk__corner--tr" />
+        <span className="dsk__corner dsk__corner--bl" />
+        <span className="dsk__corner dsk__corner--br" />
 
-          {/* bàn phím + chuột */}
-          <path className="paper" d="M276 316 H474 L482 332 H268 Z" />
-          <path d="M290 322 H462 M286 327 H466" strokeWidth="1.4" />
-          <rect className="paper" x="506" y="316" width="22" height="14" rx="7" />
+        <span className="dsk__reticle dsk__reticle--left" />
+        <span className="dsk__reticle dsk__reticle--right" />
 
-          {/* ===== THÂN MÁY TÍNH ===== */}
-          <rect className="paper" x="574" y="168" width="78" height="164" rx="6" />
-          <path d="M588 190 H638 M588 200 H638 M588 210 H638 M588 220 H638" strokeWidth="1.6" />
-          <circle cx="613" cy="290" r="9" />
-          <circle cx="613" cy="290" r="2.5" className="bulb" style={{ fill: 'var(--accent)' }} />
-          <path d="M588 312 H638" strokeWidth="1.6" />
+        <div className="dsk__meta dsk__meta--tl" suppressHydrationWarning>
+          <div className="dsk__meta-row">
+            <span className="dsk__status-dot" />
+            <span className="dsk__meta-primary">STUDIO 01 // PORTRAIT</span>
+          </div>
+          <span className="dsk__meta-secondary">{isDark ? 'KEY: RIM SILHOUETTE · LOW-KEY' : 'KEY: 5600K BACKLIGHT · HIGH-KEY'}</span>
+        </div>
 
-          {/* ===== ĐÈN HỌC ===== */}
-          <ellipse className="paper" cx="800" cy="330" rx="42" ry="7" />
-          <path d="M800 324 L782 244 L742 146" />
-          <circle className="paper" cx="782" cy="244" r="5" />
-          <circle className="paper" cx="742" cy="146" r="6" />
+        <div className="dsk__meta dsk__meta--bl">
+          <span className="dsk__meta-primary">NGUYEN VAN DUC</span>
+          <span className="dsk__meta-secondary">16.0544° N, 108.2022° E — DA NANG</span>
+        </div>
+      </div>
 
-          {/* dây kéo (vẽ trước chụp đèn để chụp che phần đầu dây) */}
-          <g
-            className={`chain${dragging ? ' dragging' : ''}`}
-            role="button"
-            tabIndex={0}
-            aria-label="Pull lamp cord to toggle light or dark theme"
-            aria-pressed={mounted ? theme === 'dark' : false}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onKeyDown={onKey}
-          >
-            <g className="chain-move" style={{ transform: `translateY(${pull}px)` }}>
-              <line x1={CHAIN_X} y1="130" x2={CHAIN_X} y2="258" strokeWidth="1.6" />
-              <circle className="bead paper" cx={CHAIN_X} cy="266" r="7" />
-              {/* vùng bấm rộng hơn cho dễ nắm trên cả desktop lẫn mobile */}
-              <rect x={CHAIN_X - 54} y="165" width="108" height="126" fill="transparent" stroke="none" />
-            </g>
-          </g>
-
-          {/* chụp đèn + bóng */}
-          <path className="paper" d="M664 182 L722 128 L756 198 Z" />
-          <circle className="bulb" cx="710" cy="196" r="6" strokeWidth="2" />
-        </g>
-
-        {/* quầng sáng quanh bóng đèn khi bật */}
-        <circle className="beam" cx="710" cy="196" r="34" fill="#ffd98a" opacity=".25" />
-      </svg>
-
-      <span className="hint" aria-hidden="true" suppressHydrationWarning>
-        {mounted && theme === 'dark' ? 'Pull cord to turn off light' : 'Pull cord to turn on light'}
-      </span>
+      {/* ===== ACCESSIBLE QUICK STUDIO LIGHTING BUTTON ===== */}
+      <button
+        type="button"
+        className="dsk__mode-pill"
+        onClick={() => toggle(true)}
+        aria-label={isDark ? 'Turn on studio backlight (Light mode)' : 'Switch to studio rim light (Dark mode)'}
+        aria-pressed={isDark}
+        suppressHydrationWarning
+      >
+        <svg className="dsk__mode-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          {isDark ? (
+            <>
+              <circle cx="8" cy="8" r="5.2" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8 2.8A5.2 5.2 0 0 1 8 13.2" stroke="#ff6a3d" strokeWidth="1.8" strokeLinecap="round" />
+            </>
+          ) : (
+            <>
+              <circle cx="8" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </>
+          )}
+        </svg>
+        <span className="dsk__mode-text" suppressHydrationWarning>
+          {isDark ? 'RIM LIGHT' : 'BACKLIGHT'}
+        </span>
+      </button>
     </div>
   );
 }
