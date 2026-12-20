@@ -1,0 +1,311 @@
+@import '@src/styles/functions';
+
+.board {
+  --board-bg: #ffffff;
+  --board-tile: #f6f8f7;
+  --board-tile-active: #ffffff;
+  --board-border: rgba(20, 22, 26, 0.1);
+  --board-ink: #14161a;
+  --board-muted: rgba(20, 22, 26, 0.62);
+  --board-dot: rgba(20, 22, 26, 0.08);
+  --board-shadow: 0 24px 60px rgba(17, 19, 24, 0.08);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.45rem;
+  background-color: var(--board-bg);
+  border: 1px solid var(--board-border);
+  box-shadow: var(--board-shadow);
+  padding: clamp(1.1rem, 1.55vw, 1.55rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+  overflow: hidden;
+  color: var(--board-ink);
+  isolation: isolate;
+
+  :global(html[data-theme='dark']) & {
+    --board-bg: #12151d;
+    --board-tile: rgba(26, 31, 44, 0.72);
+    --board-tile-active: #1c2231;
+    --board-border: rgba(240, 244, 241, 0.11);
+    --board-ink: #f4f7f5;
+    --board-muted: rgba(244, 247, 245, 0.65);
+    --board-dot: rgba(240, 244, 241, 0.08);
+    --board-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+  }
+
+  @include mobile {
+    border-radius: 1.1rem;
+    padding: 1rem;
+    gap: 0.85rem;
+  }
+}
+
+.boardGridBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(var(--board-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.boardAura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 18%, var(--pillar-glow, rgba(14, 165, 233, 0.2)) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 45% at 85% 92%, var(--pillar-glow, rgba(14, 165, 233, 0.12)) 0%, transparent 72%);
+  pointer-events: none;
+  transition: background 0.45s ease;
+}
+
+.boardHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.headerMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accentDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pillar-accent, #0ea5e9);
+  box-shadow: 0 0 12px var(--pillar-accent, #0ea5e9);
+}
+
+.boardTag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--board-ink);
+}
+
+.pillarIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stepPill {
+  width: 18px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  background: var(--board-border);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+
+  &:hover {
+    background: var(--board-muted);
+  }
+}
+
+.stepPillActive {
+  width: 30px;
+  background: var(--pillar-accent, #0ea5e9);
+}
+
+/* ===== INTERACTIVE BRAND LOGO GRID ===== */
+.logoGrid {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 0.75vw, 0.72rem);
+  align-content: center;
+  animation: boardSwapIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.logoTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: clamp(0.62rem, 0.95vw, 0.88rem) 0.45rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--board-border);
+  background: var(--board-tile);
+  color: var(--board-ink);
+  text-align: center;
+  cursor: pointer;
+  opacity: 0.78;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+    border-color: var(--tile-brand, var(--pillar-accent));
+  }
+}
+
+.logoTileActive {
+  opacity: 1;
+  background: var(--board-tile-active);
+  border-color: var(--tile-brand, var(--pillar-accent));
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.14),
+    0 0 0 1px var(--tile-brand, var(--pillar-accent));
+
+  .tileHighlightDot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .iconFrame {
+    transform: scale(1.08);
+  }
+}
+
+.tileHighlightDot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tile-brand, var(--pillar-accent));
+  box-shadow: 0 0 8px var(--tile-brand, var(--pillar-accent));
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.iconFrame {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.78rem;
+  background: rgba(128, 128, 128, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include mobile {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+.tileName {
+  font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--board-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tileCat {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--board-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ===== BOTTOM SPOTLIGHT PROOF ===== */
+.spotlightBar {
+  position: relative;
+  z-index: 2;
+  padding: 0.78rem 0.95rem;
+  border-radius: 0.95rem;
+  background: var(--board-tile);
+  border: 1px solid var(--board-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.spotlightTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.spotlightLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--pillar-accent, #0ea5e9);
+}
+
+.spotlightTitle {
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: var(--board-ink);
+}
+
+.spotlightProof {
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--board-muted);
+}
+
+@keyframes boardSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoGrid {
+    animation: none;
+  }
+
+  .logoTile,
+  .iconFrame,
+  .stepPill {
+    transition: none;
+  }
+}

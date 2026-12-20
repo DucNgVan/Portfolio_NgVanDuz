@@ -5,6 +5,7 @@ import Arrow from '@src/components/imageComponents/Arrow';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Image from 'next/image';
 import Link from 'next/link';
+import { TechBadge, resolveDatabaseBadges } from '@src/components/dom/TechIcons';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import projects from '@src/constants/projects';
@@ -112,22 +113,31 @@ function Projects() {
                   <p className={clsx('p-l', styles.hookText)}>{project.tagline}</p>
                 </div>
 
-                {/* Minimal 3-Line Stack Signature (Code · Tech · DB) */}
+                {/* Visual Stack Signature with Official Language, Tech & DB Logos */}
                 <div className={styles.stackSignature}>
                   <div className={styles.sigRow}>
                     <span className={styles.sigKey}>CODE</span>
-                    <span className={styles.sigVal}>{project.languages.join(' · ')}</span>
+                    <div className={styles.chipRow}>
+                      {project.languages.map((lang) => (
+                        <TechBadge key={lang} label={lang} size="sm" />
+                      ))}
+                    </div>
                   </div>
                   <div className={styles.sigRow}>
                     <span className={styles.sigKey}>STACK</span>
-                    <span className={styles.sigVal}>{project.technologies.slice(0, 4).join(' · ')}</span>
+                    <div className={styles.chipRow}>
+                      {project.technologies.slice(0, 5).map((tech) => (
+                        <TechBadge key={tech} label={tech} size="sm" />
+                      ))}
+                    </div>
                   </div>
                   <div className={clsx(styles.sigRow, styles.sigDbRow)}>
                     <span className={styles.sigKey}>DB</span>
-                    <span className={styles.sigVal}>
-                      <i className={styles.dbDot} />
-                      {project.database.shortBadge}
-                    </span>
+                    <div className={styles.chipRow}>
+                      {resolveDatabaseBadges(project.database).map((db) => (
+                        <TechBadge key={db.fullLabel} id={db.id} shortLabel={db.shortLabel} label={db.fullLabel} size="sm" variant="db" />
+                      ))}
+                    </div>
                   </div>
                 </div>
 

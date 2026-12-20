@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Link from 'next/link';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { TechBadge, resolveDatabaseBadges } from '@src/components/dom/TechIcons';
 import clsx from 'clsx';
 import styles from '@src/pages/projects/components/projectDetails/styles/projectDetails.module.scss';
 import { useShallow } from 'zustand/react/shallow';
@@ -42,25 +43,34 @@ function ProjectDetails({ project }) {
 
       <p className={clsx('p-l', styles.summary)}>{project.desc[0]}</p>
 
-      {/* Ultra-Clean 3-Row Hairline Architecture Spec */}
+      {/* Visual Architecture Spec with Official Language, Stack & Database Logos */}
       <div className={styles.specList}>
         <div className={styles.specItem}>
           <span className={styles.specKey}>LANGUAGE</span>
-          <span className={styles.specVal}>{project.languages.join(' · ')}</span>
+          <div className={styles.chipRow}>
+            {project.languages.map((lang) => (
+              <TechBadge key={lang} label={lang} size="sm" />
+            ))}
+          </div>
         </div>
 
         <div className={styles.specItem}>
           <span className={styles.specKey}>TECH STACK</span>
-          <span className={styles.specVal}>{project.technologies.join(' · ')}</span>
+          <div className={styles.chipRow}>
+            {project.technologies.map((tech) => (
+              <TechBadge key={tech} label={tech} size="sm" />
+            ))}
+          </div>
         </div>
 
         <div className={styles.specItem}>
           <span className={styles.specKey}>DATABASE</span>
           <div className={styles.dbBlock}>
-            <span className={styles.dbTitle}>
-              <i />
-              {project.database.shortBadge}
-            </span>
+            <div className={styles.chipRow}>
+              {resolveDatabaseBadges(project.database).map((db) => (
+                <TechBadge key={db.fullLabel} id={db.id} shortLabel={db.shortLabel} label={db.fullLabel} size="sm" variant="db" />
+              ))}
+            </div>
             <span className={styles.dbSub}>{project.database.modelType}</span>
 
             <button type="button" aria-expanded={showSchema} className={styles.schemaToggle} onClick={() => setShowSchema((v) => !v)}>

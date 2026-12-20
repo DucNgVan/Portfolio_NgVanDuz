@@ -1,0 +1,162 @@
+@import '@src/styles/functions';
+
+.stage {
+  --gallery-bg: #ecefed;
+  --gallery-grad: radial-gradient(ellipse 68% 78% at 50% 46%, #ffffff 0%, #f5f7f6 44%, #e9edea 100%);
+  --gallery-aura: radial-gradient(circle at 36% 36%, rgba(14, 165, 233, 0.08) 0%, transparent 52%),
+    radial-gradient(circle at 66% 64%, rgba(255, 106, 61, 0.06) 0%, transparent 54%);
+  --gallery-border: rgba(24, 24, 27, 0.09);
+  --gallery-tick: rgba(24, 24, 27, 0.22);
+  --gallery-cue: rgba(24, 24, 27, 0.42);
+  --gallery-horizon: rgba(24, 24, 27, 0.07);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: inherit;
+  background-color: var(--gallery-bg);
+  border: 1px solid var(--gallery-border);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  isolation: isolate;
+  transition:
+    background-color 0.45s ease,
+    border-color 0.4s ease;
+
+  &[data-theme='dark'],
+  :global(html[data-theme='dark']) & {
+    --gallery-bg: #090b10;
+    --gallery-grad: radial-gradient(ellipse 64% 76% at 50% 46%, #171b26 0%, #0c0f16 52%, #06070b 100%);
+    --gallery-aura: radial-gradient(circle at 34% 34%, rgba(56, 189, 248, 0.12) 0%, transparent 52%),
+      radial-gradient(circle at 68% 66%, rgba(255, 106, 61, 0.1) 0%, transparent 54%);
+    --gallery-border: rgba(240, 244, 241, 0.1);
+    --gallery-tick: rgba(240, 244, 241, 0.24);
+    --gallery-cue: rgba(240, 244, 241, 0.42);
+    --gallery-horizon: rgba(240, 244, 241, 0.08);
+  }
+
+  @include mobile {
+    min-height: 46svh;
+    height: 48svh;
+  }
+}
+
+.isDragging {
+  cursor: grabbing;
+}
+
+.cyclorama {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--gallery-grad);
+  pointer-events: none;
+  transition: background 0.45s ease;
+}
+
+.softAura {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--gallery-aura);
+  pointer-events: none;
+}
+
+.horizonLine {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 18%;
+  height: 1px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 0%, var(--gallery-horizon) 26%, var(--gallery-horizon) 74%, transparent 100%);
+  pointer-events: none;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.canvasFallback {
+  width: 100%;
+  height: 100%;
+}
+
+/* Whisper-quiet Swiss Gallery Hairline Corner Ticks */
+.frameHairlines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--gallery-tick);
+  border-style: solid;
+  transition: border-color 0.4s ease;
+}
+
+.tickTl {
+  top: 20px;
+  left: 22px;
+  border-width: 1px 0 0 1px;
+}
+
+.tickTr {
+  top: 20px;
+  right: 22px;
+  border-width: 1px 1px 0 0;
+}
+
+.tickBl {
+  bottom: 20px;
+  left: 22px;
+  border-width: 0 0 1px 1px;
+}
+
+.tickBr {
+  bottom: 20px;
+  right: 22px;
+  border-width: 0 1px 1px 0;
+}
+
+.dragCue {
+  position: absolute;
+  right: 34px;
+  bottom: 24px;
+  z-index: 3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gallery-cue);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+
+  @include mobile {
+    right: 20px;
+    bottom: 16px;
+    font-size: 9px;
+  }
+}
+
+.dragCueHidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .cyclorama,
+  .dragCue {
+    transition: none;
+  }
+}

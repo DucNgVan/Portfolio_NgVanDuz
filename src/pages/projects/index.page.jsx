@@ -6,6 +6,7 @@ import CustomHead from '@src/components/dom/CustomHead';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { TechBadge, resolveDatabaseBadges } from '@src/components/dom/TechIcons';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import projects from '@src/constants/projects';
@@ -164,22 +165,31 @@ function Page() {
 
                   <p className={clsx('p-l', styles.tagline)}>{project.tagline}</p>
 
-                  {/* 3 Clean Hairline Specs: Language · Stack · Database */}
+                  {/* Visual Language · Stack · Database Logo Chips */}
                   <div className={styles.specLines}>
                     <div className={styles.specLine}>
                       <span className={styles.sKey}>LANGUAGE</span>
-                      <span className={styles.sVal}>{project.languages.join(' · ')}</span>
+                      <div className={styles.chipRow}>
+                        {project.languages.map((lang) => (
+                          <TechBadge key={lang} label={lang} size="sm" />
+                        ))}
+                      </div>
                     </div>
                     <div className={styles.specLine}>
                       <span className={styles.sKey}>STACK</span>
-                      <span className={styles.sVal}>{project.technologies.slice(0, 5).join(' · ')}</span>
+                      <div className={styles.chipRow}>
+                        {project.technologies.map((tech) => (
+                          <TechBadge key={tech} label={tech} size="sm" />
+                        ))}
+                      </div>
                     </div>
                     <div className={clsx(styles.specLine, styles.dbSpecLine)}>
                       <span className={styles.sKey}>DATABASE</span>
-                      <span className={styles.sVal}>
-                        <i className={styles.accentDot} />
-                        {project.database.shortBadge}
-                      </span>
+                      <div className={styles.chipRow}>
+                        {resolveDatabaseBadges(project.database).map((db) => (
+                          <TechBadge key={db.fullLabel} id={db.id} shortLabel={db.shortLabel} label={db.fullLabel} size="sm" variant="db" />
+                        ))}
+                      </div>
                     </div>
                   </div>
 

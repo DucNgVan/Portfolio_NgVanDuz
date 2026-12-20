@@ -1,0 +1,63 @@
+@import '@src/styles/functions';
+
+.toggleBtn {
+  height: 2.5vw;
+  width: 2.5vw;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 999px;
+  background-color: var(--accentColor);
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  color: var(--black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0.32vw 0.52vw rgba(0, 0, 0, 0.04),
+    0 0.12vw 0.22vw rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.25s ease,
+    color 0.3s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include mobile {
+    height: 6vw;
+    width: 6vw;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  &:hover {
+    border-color: var(--fillColor);
+    transform: scale(1.06);
+
+    .iconWrap {
+      transform: rotate(18deg);
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon {
+  width: clamp(14px, 1.05vw, 17px);
+  height: clamp(14px, 1.05vw, 17px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleBtn,
+  .iconWrap {
+    transition: none;
+  }
+}

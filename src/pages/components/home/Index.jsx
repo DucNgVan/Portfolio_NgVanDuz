@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import DeskScene from '@src/pages/components/home/components/deskScene/DeskScene';
 import InfiniteText from '@src/components/animationComponents/infiniteText/Index';
+import SwissSculptureHero from '@src/pages/components/home/components/swissSculpture/SwissSculptureHero';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
 import styles from '@src/pages/components/home/styles/home.module.scss';
@@ -21,14 +21,6 @@ function Home() {
       setFluidColor(saved === 'dark' ? '#ff6a3d' : '#d7d7d4');
     }
   }, [setFluidColor]);
-
-  const handleThemeChange = (newTheme) => {
-    if (newTheme === 'dark') {
-      setFluidColor('#ff6a3d');
-    } else {
-      setFluidColor('#d7d7d4');
-    }
-  };
 
   useIsomorphicLayoutEffect(() => {
     if (!rootRef.current || !infiniteTextRef.current) return undefined;
@@ -69,7 +61,7 @@ function Home() {
       </div>
 
       <div className={styles.bottomContainer}>
-        <DeskScene onThemeChange={handleThemeChange} />
+        <SwissSculptureHero />
       </div>
 
       {isMobile && (

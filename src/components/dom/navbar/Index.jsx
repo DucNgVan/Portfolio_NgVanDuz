@@ -3,6 +3,7 @@ import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Link from 'next/link';
 import MenuButton from '@src/components/dom/navbar/components/MenuButton';
 import MenuLinks from '@src/components/dom/navbar/components/MenuLinks';
+import ThemeToggle from '@src/components/dom/navbar/components/ThemeToggle';
 import clsx from 'clsx';
 import styles from '@src/components/dom/navbar/styles/index.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
@@ -15,9 +16,7 @@ function Navbar() {
   const isMobile = useIsMobile();
   const router = useRouter();
   const brandRef = useRef(null);
-  const [lenis, setIsContactOpen] = useStore(
-    useShallow((state) => [state.lenis, state.setIsContactOpen]),
-  );
+  const [lenis, setIsContactOpen] = useStore(useShallow((state) => [state.lenis, state.setIsContactOpen]));
 
   // Reset DUCNGVAN brand visibility & position on route change
   useEffect(() => {
@@ -66,25 +65,13 @@ function Navbar() {
 
       <header className={styles.root} role="banner">
         <div className={styles.innerHeader}>
-          <Link
-            ref={brandRef}
-            onClick={goToTop}
-            aria-label="Go home"
-            scroll={false}
-            href="/"
-            className={styles.brandLink}
-          >
+          <Link ref={brandRef} onClick={goToTop} aria-label="Go home" scroll={false} href="/" className={styles.brandLink}>
             <h4 className={clsx('bold', 'h4')}>DUCNGVAN</h4>
           </Link>
 
           <div className={styles.rightContainer}>
-            {!isMobile && (
-              <ButtonLink
-                onClick={() => setIsContactOpen(true)}
-                href="mailto:ducnva.wk@gmail.com"
-                label="GET IN TOUCH"
-              />
-            )}
+            <ThemeToggle />
+            {!isMobile && <ButtonLink onClick={() => setIsContactOpen(true)} href="mailto:ducnva.wk@gmail.com" label="GET IN TOUCH" />}
             <MenuButton />
           </div>
         </div>

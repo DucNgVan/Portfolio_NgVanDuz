@@ -1,0 +1,112 @@
+.iconSvg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.monoFill {
+  fill: #18181b;
+}
+
+.monoStroke {
+  stroke: #ffffff;
+}
+
+:global(html[data-theme='dark']) {
+  .monoFill {
+    fill: #f0f4f1;
+  }
+
+  .monoStroke {
+    stroke: #111216;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 32, 36, 0.13);
+  background: rgba(30, 32, 36, 0.045);
+  color: var(--black);
+  font-family: var(--font-primary), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: var(--brand-accent, rgba(30, 32, 36, 0.28));
+    background: rgba(30, 32, 36, 0.08);
+  }
+}
+
+.badge_sm {
+  padding: 0.26rem 0.56rem 0.26rem 0.42rem;
+  font-size: 0.72rem;
+}
+
+.badge_md {
+  padding: 0.34rem 0.72rem 0.34rem 0.52rem;
+  font-size: 0.78rem;
+}
+
+.badge_lg {
+  padding: 0.44rem 0.88rem 0.44rem 0.62rem;
+  font-size: 0.84rem;
+}
+
+.variant_db {
+  border-color: rgba(14, 165, 233, 0.28);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.variant_accent {
+  border-color: rgba(255, 106, 61, 0.28);
+  background: rgba(255, 106, 61, 0.08);
+}
+
+.badgeIcon {
+  flex-shrink: 0;
+}
+
+.badgeText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global(html[data-theme='dark']) {
+  .badge {
+    border-color: rgba(240, 244, 241, 0.14);
+    background: rgba(240, 244, 241, 0.065);
+    color: #f0f4f1;
+
+    &:hover {
+      border-color: var(--brand-accent, rgba(240, 244, 241, 0.32));
+      background: rgba(240, 244, 241, 0.11);
+    }
+  }
+
+  .variant_db {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(14, 165, 233, 0.13);
+  }
+
+  .variant_accent {
+    border-color: rgba(255, 106, 61, 0.34);
+    background: rgba(255, 106, 61, 0.13);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}

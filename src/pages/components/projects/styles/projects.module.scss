@@ -198,7 +198,7 @@
   }
 }
 
-/* Sleek Hairline Stack Signature (Zero Heavy Boxes) */
+/* Visual Stack Signature with Official Language & Tech Logo Chips */
 .stackSignature {
   display: flex;
   flex-direction: column;
@@ -206,41 +206,28 @@
 
   .sigRow {
     display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.75rem;
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem;
     padding: 0.62rem 0;
     border-bottom: 1px solid rgba(128, 128, 128, 0.16);
-    font-size: clamp(0.8rem, 0.88vw, 0.92rem);
 
     .sigKey {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
+      font-weight: 700;
       letter-spacing: 0.1em;
-      opacity: 0.48;
+      opacity: 0.52;
+      padding-top: 0.36rem;
     }
 
-    .sigVal {
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-
-  .sigDbRow .sigVal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-weight: 700;
-
-    .dbDot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--proj-accent);
-      flex-shrink: 0;
+    .chipRow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.36rem;
+      min-width: 0;
     }
   }
 }
